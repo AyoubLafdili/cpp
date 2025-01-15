@@ -6,30 +6,30 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/01 18:16:10 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/05 22:56:34 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/13 15:32:32 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Contact.hpp"
 
-void Contact::set_fname(const std::string &fn)
+void Contact::set_fname(const std::string &f_name)
 {
-    fname = fn;
+    fname = f_name;
 }
 
-void Contact::set_lname(const std::string &ln)
+void Contact::set_lname(const std::string &l_name)
 {
-    lname = ln;
+    lname = l_name;
 }
 
-void Contact::set_nname(const std::string &nn)
+void Contact::set_nname(const std::string &n_name)
 {
-    nname = nn;
+    nname = n_name;
 }
 
-void Contact::set_phnumber(const std::string &ph_nbr)
+void Contact::set_phnumber(const std::string &phone_number)
 {
-    phnumber = ph_nbr;
+    phnumber = phone_number;
 }
 
 void Contact::set_dsecret(const std::string &dark_scrt)

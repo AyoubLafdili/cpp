@@ -6,23 +6,21 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/01 18:13:24 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/05 23:16:17 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/13 16:18:31 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PhoneBook.hpp"
-
-int PhoneBook::cnt_saved;
 
 int main()
 {
 	PhoneBook ph_book;
 	std::string user_input;
 
-	display_menu();
+	displayMenu();
 	do
 	{	
-		std::cout << ""YELLOW"PhoneBook #:"END" ";
+		std::cout << BLUE << "PhoneBook #: " << END;
 		readline(user_input);
 		if (user_input == "ADD")
 			ph_book.add();
@@ -32,4 +30,3 @@ int main()
 	terminate();
 	return (0);
 }
-

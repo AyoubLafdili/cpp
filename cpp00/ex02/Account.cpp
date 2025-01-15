@@ -6,13 +6,13 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/05 17:33:36 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/05 22:52:33 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/15 16:22:01 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Account.hpp"
 #include <iostream>
-#include <iomanip>
+#include <ctime>
 
 int Account::_nbAccounts;
 int Account::_totalAmount;
@@ -21,18 +21,12 @@ int Account::_totalNbWithdrawals;
 
 void Account::_displayTimestamp( void )
 {
-    std::time_t epoch_time;
-    std::tm     *local;
+    std::time_t epoch_time = time(NULL);
+    std::tm     *local = localtime(&epoch_time);
+    char buff[20];
 
-    epoch_time = time(NULL);
-    local = localtime(&epoch_time);
-    std::cout << std::put_time(local, "%Y");
-    std::cout << std::put_time(local, "%m");
-    std::cout << std::put_time(local, "%d");
-    std::cout << '_';
-    std::cout << std::put_time(local, "%H");
-    std::cout << std::put_time(local, "%M");
-    std::cout << std::put_time(local, "%S");
+    strftime(buff, 50, "[%Y%m%d_%H%M%S] ", local);
+    std::cout << buff;
 }
 
 Account::Account( int initial_deposit )
@@ -90,7 +84,7 @@ bool Account::makeWithdrawal( int withdrawal )
     std::cout << "index:" << _accountIndex << ";";
     std::cout << "p_amount:" << _amount << ";";
     if (withdrawal > checkAmount())
-        return (std::cout << "withdrawal:refuesd\n", false);
+        return (std::cout << "withdrawal:refused\n", false);
     _amount -= withdrawal;
     _nbWithdrawals++;
     _totalNbWithdrawals++;
