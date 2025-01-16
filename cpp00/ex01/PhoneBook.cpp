@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/01 18:16:20 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/13 18:46:20 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/16 16:14:40 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,19 +103,15 @@ void	PhoneBook::disp_contact_in_row(int i) const
 	std::cout << GREEN << "|" << END;
 	std::cout << std::setw(10);
 	std::cout << i + 1;
-	std::cout << std::right;
 	std::cout << GREEN << "|" << END;
 	std::cout << std::setw(10);
 	std::cout << resize(buff[i].get_fname());
-	std::cout << std::right;
 	std::cout << GREEN << "|" << END;
 	std::cout << std::setw(10);
 	std::cout << resize(buff[i].get_lname());
-	std::cout << std::right;
 	std::cout << GREEN << "|" << END;
 	std::cout << std::setw(10);
 	std::cout << resize(buff[i].get_nname());
-	std::cout << std::right;
 	std::cout << GREEN << "|" << END;
 	std::cout << std::endl;
 }

@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/04 14:32:48 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/15 16:06:21 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/16 16:14:02 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,16 +48,16 @@ void	tblBardisp()
     std::cout << GREEN << "|";
 	std::cout << std::setw(10);
 	std::cout << "index";
-	std::cout << std::right << "|";
+	std::cout << "|";
 	std::cout << std::setw(10);
 	std::cout << "first name";
-	std::cout << std::right << "|";
+	std::cout << "|";
 	std::cout << std::setw(10); 
 	std::cout << "last name"; 
-	std::cout << std::right << "|";
+	std::cout << "|";
 	std::cout << std::setw(10);
 	std::cout << "nickname";
-	std::cout << std::right << "|";
+	std::cout << "|";
 	std::cout << END << std::endl;
 	tblEndsdisp();
 }
@@ -70,7 +70,7 @@ void	displayMenu()
 	std::cout << "=============================================" << std::endl;
 	std::cout << "1. ADD\t\t- Add new contact" << std::endl;
 	std::cout << "2. SEARCH\t- Display and Search contact" << std::endl;
-	std::cout << "2. EXIT/CTR + D\t- Exit the progam" << std::endl;
+	std::cout << "3. EXIT/CTR + D\t- Exit the progam" << std::endl;
 	std::cout << "=============================================\n" << std::endl;
 	std::cout << END;
 }
