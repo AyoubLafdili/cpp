@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 14:26:52 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/17 15:48:35 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 18:29:57 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,27 +49,35 @@ void HarlFilter::other( void )
 	std::cout << std::endl;
 }
 
-void	HarlFilter::checkLvlMatch(int loglvl)
+void	HarlFilter::checkLvlMatch( int loglvl )
 {
-	switch (loglvl + 1)
+	switch (loglvl)
 	{
-		case 1:
+		case DEBUG:
 			debug();
-		case 2:
 			info();
-		case 3:
 			warning();	
-		case 4:
 			error();
 			break ;
-		default:
+		case INFO:
+			info();
+			warning();	
+			error();
+			break ;
+		case WARNING:
+			warning();	
+			error();
+			break ;
+		case ERROR:
+			error();
+			break ;
+		case OTHER:
 			other();
 	}
 }
 
 void HarlFilter::complain( const char *level )
 {
-	
 	std::string table[5] = {
 		"DEBUG",
 		"INFO",
@@ -82,7 +90,7 @@ void HarlFilter::complain( const char *level )
 	{
 		if (level == table[i])
 		{
-			checkLvlMatch(i);
+			checkLvlMatch(i + 1);
 			break ;
 		}
 	}
