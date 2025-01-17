@@ -5,13 +5,12 @@
 #                                                     +:+ +:+         +:+      #
 #    By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/01/10 17:10:11 by alafdili          #+#    #+#              #
-#    Updated: 2025/01/10 17:10:30 by alafdili         ###   ########.fr        #
+#    Created: 2025/01/17 15:10:39 by alafdili          #+#    #+#              #
+#    Updated: 2025/01/17 15:13:41 by alafdili         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-
-NAME = 	hordes
+NAME = hordes
 
 CC = c++
 

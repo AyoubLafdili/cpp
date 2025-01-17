@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/10 20:53:24 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/10 22:19:31 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 15:23:31 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@ class HumanB
 		Weapon	*weapon;
 		std::string name;
 	public:
-		HumanB(std::string new_name);
-		void setWeapon(Weapon &gun);
+		HumanB( std::string new_name );
+		void setWeapon( Weapon &gun );
 		void attack( void );
 };
 

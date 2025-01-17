@@ -6,7 +6,7 @@
 #    By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/09 22:28:17 by alafdili          #+#    #+#              #
-#    Updated: 2025/01/10 22:25:48 by alafdili         ###   ########.fr        #
+#    Updated: 2025/01/17 15:22:39 by alafdili         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ CC = c++
 
 RM = rm -f
 
-HDR = HumanA.hpp HumanB.hpp Weapon.hpp
+HDR = Weapon.hpp HumanA.hpp HumanB.hpp 
 
 FLAGS = -Wall -Wextra -Werror -std=c++98
 

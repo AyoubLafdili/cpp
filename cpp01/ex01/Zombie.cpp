@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 22:22:52 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/10 17:10:49 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 15:10:01 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,6 @@ Zombie::Zombie(std::string &name)
 Zombie::~Zombie ( void )
 {
 	std::cout << "Zombie: " << name;
-	std::cout<< " " << "Died!";
+	std::cout << " " << "Died!";
 	std::cout << std::endl;
 }

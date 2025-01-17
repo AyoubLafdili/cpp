@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 14:26:52 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/12 21:13:15 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 15:50:14 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void Harl::error( void )
 
 void Harl::complain( std::string level )
 {
-	t_lvl table[4] = {
+	t_lvl table[] = {
 		{"DEBUG", &Harl::debug},
 		{"INFO", &Harl::info},
 		{"WARNING", &Harl::warning},
@@ -55,9 +55,9 @@ void Harl::complain( std::string level )
 
 	for (int i = 0; i < 4; i++)
 	{
-		if (level == table[i].name)
+		if (level == table[i].key)
 		{
-			(this->*table[i].level)();
+			(this->*table[i].value)();
 			break ;
 		}
 	}

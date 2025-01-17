@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   HarlFilter                                           :+:      :+:    :+:   */
+/*   HarlFilter.hpp                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/12 14:23:35 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/12 21:47:37 by alafdili         ###   ########.fr       */
+/*   Created: 2025/01/17 15:51:29 by alafdili          #+#    #+#             */
+/*   Updated: 2025/01/17 15:51:32 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ class HarlFilter
 		void	warning( void );
 		void	error( void );
 		void	other( void );
-		void	checkMatchLvl( int );
+		void	checkLvlMatch( int );
 	public:
 		void	complain( const char *level );
 };

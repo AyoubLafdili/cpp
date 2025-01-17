@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 14:23:35 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/12 21:04:43 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 15:49:44 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,6 @@ class Harl
 
 typedef struct s_level
 {
-	std::string name;
-	void (Harl::*level)(void);
+	std::string key;
+	void (Harl::*value)(void);
 }t_lvl;

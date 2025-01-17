@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/10 18:36:27 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/10 21:59:17 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 15:25:33 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,5 +31,5 @@ int main()
         club.setType("some other type of club");
         jim.attack();
     }
-return 0;
+    return 0;
 }

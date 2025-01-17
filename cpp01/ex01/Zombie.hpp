@@ -6,14 +6,14 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 22:22:54 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/10 17:10:57 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 15:14:34 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef ZOMBIE_HPP
 # define ZOMBIE_HPP
 
-#include <iostream>
+# include <iostream>
 
 class Zombie
 {
