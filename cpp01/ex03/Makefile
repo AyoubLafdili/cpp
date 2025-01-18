@@ -6,7 +6,7 @@
 #    By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/01/09 22:28:17 by alafdili          #+#    #+#              #
-#    Updated: 2025/01/17 15:22:39 by alafdili         ###   ########.fr        #
+#    Updated: 2025/01/18 11:53:30 by alafdili         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,9 +33,9 @@ $(NAME): $(OBJ)
 	$(CC) $(FLAGS) $(OBJ) -o $(NAME)
 
 clean:
-	$(RM) $(OBJ)
+	@ $(RM) $(OBJ)
 
 fclean: clean
-	$(RM) $(NAME)
+	@ $(RM) $(NAME)
 
 re: fclean all

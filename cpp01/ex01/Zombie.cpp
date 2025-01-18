@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 22:22:52 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/17 15:10:01 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 21:47:41 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void Zombie::announce( void )
 
 Zombie::Zombie( void ){}
 
-Zombie::Zombie(std::string &name)
+Zombie::Zombie( std::string &name )
 {
 	this->name = name;
 }

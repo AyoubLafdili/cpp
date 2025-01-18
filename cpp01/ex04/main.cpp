@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/11 17:06:14 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/12 00:20:40 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 22:20:17 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,7 @@ int main(int ac, char **av)
 	if (openFiles(infile, outfile, av[1]))
 		return (EXIT_FAILURE);
 	replace(infile, outfile, av);
+	infile.close();
+	outfile.close();
 	return (EXIT_SUCCESS);
 }

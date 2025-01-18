@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/10 20:53:15 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/17 15:24:30 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/18 11:51:28 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void HumanB::setWeapon( Weapon &gun )
     this->weapon = &gun;
 }
 
-void HumanB::attack( void )
+void HumanB::attack( void ) const
 {
     std::cout << name;
     std::cout << " attacks with their ";

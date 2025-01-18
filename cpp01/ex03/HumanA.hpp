@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/10 18:46:26 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/17 15:23:15 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/18 11:51:01 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ class HumanA
 		std::string name;
 	public:
 		HumanA( std::string new_name, Weapon &gun );
-		void attack( void );
+		void attack( void ) const;
 };
 
 #endif

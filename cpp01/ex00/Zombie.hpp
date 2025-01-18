@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/09 22:22:54 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/17 15:12:37 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 21:48:03 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ class Zombie
 	private:
 		std::string name;
 	public:
-		Zombie( std::string &name);
+		Zombie( std::string &name );
 		~Zombie( void );
 		void announce( void );
 };

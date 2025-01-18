@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 15:51:29 by alafdili          #+#    #+#             */
-/*   Updated: 2025/01/17 18:31:23 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/01/17 18:53:55 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,6 @@ typedef enum e_level_in_integral
 	DEBUG = 1,
 	INFO,
 	WARNING,
-	
-	OTHERERROR,
+	ERROR,
+	OTHER,
 }t_lvl_to_int;
