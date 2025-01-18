@@ -1,0 +1,188 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica-Bold;\f1\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;\red19\green19\blue19;\red255\green255\blue104;\red255\green255\blue255;
+\red255\green255\blue255;\red87\green87\blue87;\red255\green255\blue255;\red255\green255\blue255;\red255\green255\blue255;
+\red87\green87\blue87;\red61\green61\blue61;\red255\green255\blue255;}
+{\*\expandedcolortbl;;\cssrgb\c9832\c9831\c9819;\cssrgb\c100000\c100000\c48136;\cssrgb\c100000\c100000\c100000\c0;
+\cssrgb\c100000\c100000\c99941;\cssrgb\c41531\c41531\c41531;\cssrgb\c100000\c100000\c99956;\cssrgb\c100000\c100000\c99940;\cssrgb\c100000\c100000\c100000;
+\cssrgb\c41577\c41577\c41525;\cssrgb\c30775\c30775\c30736;\cssrgb\c100000\c100000\c99985;}
+\margl1440\margr1440\vieww26360\viewh8880\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\b\fs24 \cf0 REFERENCE:
+\f1\b0 \
+	* what is reference: it is an alternative name for a previously created object which we can called it as an alias because it doesn\'92t  have a region In the memory.\
+	* key point:\
+		- instead of in copying the initializer to the object in reference we bind the initializer to the reference (declarator).\
+		- reference must be initialized once it is created, because it is not allowed to rebind it after.\
+		- after a reference has been defined we can use it like a regular type and we can operate on it like we operate on the actual object that the reference refers to.\
+		- a reference require an lvalue to be bound. with an exception if it is const reference the initializer can be an rvalue (literal, expression \'85)\
+		- reference type cannot be void or refers to void object. \
+		- reference cannot be cv-qualified because its nature cannot rebounded after when it is initialized.
+\f0\b  Ex
+\f1\b0 : int & const T\
+		- reference are not object because they do not occupy a storage in memory.\
+		- nether arrays of references nor pointer to reference nor reference to reference are allowed because the are not objects.\
+		- lvalue reference are used to alias an existing object with or not cv-qualifiers.\
+		- functions that has an lvalue reference return type, the function call becomes lvalue expression. 
+\f0\b Ex:
+\f1\b0  get_ref() = 10.\
+		- dangling reference occurs when the lifetime of the referred object are end and the reference still accessible. And accessing to that reference is undefined.\
+		- when using  const reference type, the  reference can bind to an rvalue which is a temporary object are created when a function call or if we initialize it with a \
+			a literal and so on, so the lifetime of that temporary object are extended as long as the reference are exist.\
+\
+\
+\cf2 \cb3 ALLOCATION DYNAMIC:\cf0 \cb1 \
+	
+\f0\b NEW: 
+\f1\b0 is a special operator that used for dynamic memory allocation, which responsible for requesting memory space  and optionally construct them (initialize them).
+\f0\b  \
+	NEW TYPES: 
+\f1\b0 new operator has several types/version that are used depend on the context. those types are: \
+	\cb4 	
+\f0\b \cf5 \cb6 T\cf7 hrow versio\cf8 n
+\f1\b0 :\cf0  \cb1 it the default version that we use in normal way which used for allocation dynamic storage and in case of failure this version will throw an exception\
+			to be cashed if not cashed it will terminate the program.\
+		
+\f0\b \cf9 \cb10 Nothrow version
+\f1\b0 :\cf0 \cb1  the same as the previous version but in case of failure new will not throw an exception instead it return a nullptr to which used to check if the allocation\
+			fail or not. 
+\f0\b \
+		\cf9 \cb11 Placement new\cf12 \cb6 :\cf0 \cb1  
+\f1\b0 this version doesn\'92t allocate memory instead it used to construct an object at previously allocated memory specified with its second argument \
+			a void pointer used, it ``return the passed argument unchanged. (It may change for alignment and metadata reasons)\
+	
+\f0\b Key point:\
+		- 
+\f1\b0 new expression allocate storage and may initialize the storage allocated. With an exception if we use new with primitive data type the initialization may not occur unless specified\
+			in contrast with class types constructor are called automatically.\
+		- new return a pointer to the block of memory allocated. And based on version we used may return nullptr if allocation failed or throwing exception that should be handled.\
+		- if we have a type include parentheses we should enclose the type with another type parentheses.\
+		- when using new to allocate an array for object implementation may add some extra information to keep track the number of objects (elements) in order when we call delete [] the system\
+			needs to know many time needs to call the destructor.\
+		- using the placement new require valid arg (void *) because It reuse it to construct the object on that memory so in case we pass nullptr to the placement new segfault will occur or undefined\
+			behavior.\
+		- in order to use Nothrow version with new expression we need to use std::nothrow constant of type nothrow_t empty class. This used to distinguish between throwing and non-throwing new operator.\
+		- all version of new operators are declared on the global name space not in the std namespace.\
+		- new are implicitly declared in every translation unit which means we don\'92t need to include <new>  header.\
+		- operator new can be called explicitly as a regular function but we omit the most powerful properties like the appropriate type returned by the new expression as well as the construction of the object.\
+		- new version can be overloaded .\
+\
+	
+\f0\b INITIALIZATION:
+\f1\b0  the initialization are done in two cases, first if the we have a single element, second if we have an array of element.\
+		
+\f0\b For non-array: object are initialize if:
+\f1\b0 \
+			case of initialize are not provided: \
+				- the type is not a primitive data type the default constructor are called, otherwise not initialized.\
+			case of initializer are provided:\
+				- for non-primitive data type are the constructor are called with argument specified.\
+				- for primitive data type are direct initialized.\
+		
+\f0\b For array of objects:
+\f1\b0 \
+			can of initializer are not provided: \
+				- for non primitive data types default constructor are called.\
+				- for primitive data types are uninitialized.\
+			case of initializer are provided:\
+				- for non-primitive type the constructor are called with the specified argument.\
+				- for primitive data types are initialized with value-initialized with empty parentheses. Which means the element are to zero.\
+	
+\f0\b DELETE: 
+\f1\b0 destroy/deallocate an object that previously allocated by new expression 
+\f0\b \
+		key points:\
+			- 
+\f1\b0 delete expression are used to destroy the object by calling its destructor then deallocate its allocated memory.\
+			- memory allocated with new should be deleted with delete  and memory allocated with new[] should be deleted with delete[] or memory leaks will occur.\
+			- allowed pointer that should use in delete should be the pointer that returned form the new with the same type otherwise undefined behavior can occur.\
+			-destructor are called in reverse order when deleting.
+\f0\b \
+\
+SWITCH:\
+	*def: 
+\f1\b0 is a control flow statement that is used to select one block of code to be executed depend on value of the condition.\
+	
+\f0\b *key point:\
+		
+\f1\b0 - condition can be an expression or a simple declaration which means the value the switch depends on is the resault of the expression used in the condition.\
+			in case if the condition is simple declaration the value chosen is the value of the variable which called decision variable.\
+		- in case if the condition is a declaration the declaration must be simple which means no arrays or functions declaration or something else.\
+		- the expression or declaration must be in integral type or something that capable  of convertin to integral type.\
+			type of condition: integral types (int , char, short) enumeration types.
+\f0\b \
+\
+		- 
+\f1\b0 switch statement cannot have multiple case labels of the same constant value even this is also true if it happened after the conversion \
+		- switch cannot have multiple default labels.\
+		- when condition are met a an integral type the control passed to the matched case if not goes to the default if default are not provided non of the statement are executed.\
+		- the only way to exit from the switch is by using the keyword break or goto if break are not provided and one of the cases are matched the whole subsequent case statements are executed. 
+\f0\b \
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+When the structure of the memory layout are defined.\
+\
+Inline namespace \
+Inline .\
+\
+}

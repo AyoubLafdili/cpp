@@ -1,0 +1,289 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\froman\fcharset0 Times-Roman;\f2\froman\fcharset0 Times-Bold;
+\f3\fswiss\fcharset0 Helvetica-Bold;}
+{\colortbl;\red255\green255\blue255;\red251\green0\blue7;\red0\green0\blue0;\red255\green255\blue255;
+\red87\green87\blue87;\red255\green255\blue255;\red87\green87\blue87;\red255\green255\blue255;\red87\green87\blue87;
+\red87\green87\blue87;}
+{\*\expandedcolortbl;;\cssrgb\c100000\c12195\c0;\cssrgb\c0\c0\c0;\cssrgb\c100000\c100000\c99985;
+\cssrgb\c41531\c41531\c41531;\cssrgb\c100000\c100000\c99985;\cssrgb\c41531\c41531\c41531;\cssrgb\c100000\c100000\c100000;\cssrgb\c41577\c41577\c41525;
+\cssrgb\c41623\c41623\c41519;}
+\margl1440\margr1440\vieww26560\viewh8880\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 PROGRAMMING PARADIGMS:\
+	-> DEF: programming paradigm is a programming style that describes the way of solving programming problems and the way of structure and organizing code.\
+TYPES OF PROGRAMMING PARADIGMS:\
+	-> all paradigm types are categorized under two main types the imperative programming paradigm and declarative programming paradigm.\
+		* IMPERATIVE PROGRAMMING: is the programming style where we write a step by step instruction that define how to achieve the desired result.\
+		* DECLARATIVE PROGRAMMING in contrast the declarative style is when we focus on what the result should be rather than specifying how to achieve it.\
+	the first type we have is procedural PP, the procedural programming paradigm is the way of organizing code from step by step instruction into procedure.\
+	the most example of procedural PP is the for loop.\
+	procedures VS functions:\
+	 - Procedures are a block of code that doesn't return a value the functions on the other hand is a block of code That return value.\
+	 - Procedures used to have a side effect like modifying a variable or printing to the console ... the function have a minimal side effect and deterministic\
+	   which means function are return the same value for the same input.\
+	Second is the Object Oriented Programming paradigm, is a paradigm that relies on the concept of object and classes to structure and organize the code, it aims \
+	on the concept of modeling real-world things and their behavior, which means that OOP concept about representing thing from the real world as an object, and the\
+	behavior as methods and bought of them are combined together in one single unit called object.\
+	WAHT IS OBJECT:\
+		*def: object is an instance of the class which means an item that have a specific characteristics that distinguish it form other instances of the same class.\'94\cf2 a region of memory that has a type\cf0 \'94\
+	 	-> object is a combination of data and methods that represent a real-world thing in a program, in other words objects is a specific instance of a class with\
+			the actual values for attributes and the ability to perform actions.\
+	WHAT IS CLASS:\
+		*def: 
+\f1 \cf3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec3 A 
+\f2\b class
+\f1\b0  is a user-defined data type that represents a blueprint or structure for creating objects. It defines the abstract notion of an object, specifying the characteristics (attributes) and behaviors (methods) \
+			that the objects created from the class will have.
+\f0 \cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 \
+		-> A class is a group of objects that share common properties for data part and methods part.In C++ a class is user-defined data type that contains member\
+		   variable and member function variable that operate on the variables.\
+	Example of class and object:\
+	lets take a chair as an example when we hear a chair we think of its possible state/attributes and some functionality that does like a chair can be green or black\
+	can be made in plastic or wood and so on all this are describe the state of the chair and we can also think of its functionality like it can be goes up or goes down\
+	if it has the ability of moving forward or backward and so on. But all of this are combined in one unit called object. so now we can say that the chair is a class\
+	because it is the template that define the common properties and methods of all the objects of that type.\
+	+++ in short a class is a user define data type that serve as a template to define the structure of an object that has a data member and function member\
+	+++ the object is a runtime instance of a class that represent the real-world entity in a program with the actual value of attributes and the ability to perform\
+		actions.   \
+\
+PRINCIPLES OF OOP:\
+	OOP allows object interact with each other using the for OOP principles which is Abstraction, encapsulation, inheritance, polymorphism\
+	=> INHERITANCE: is a mechanism of allowing a class to inherit data and methods form a parent class.\
+	=> ENCAPSULATION: is a mechanism of combining the data and methods into a single unit which Is the object.\
+	=> ABSTRACTION: is the process of hiding internal details (implementation) and showing only the necessary functionality (interface).\
+	=> POLYMORPHISM: is the mechanism the allows a one method/function behaves differently depending on the object.\
+\
+FIRST PROGRAM:\
+#include <iostrem>\
+\
+int main()\
+\{\
+	int a;\
+	std::cout << "ENTER A NUMBER: ";\
+	std::cin >> a;\
+	std::cout << "YOUR NUMBER IS: " << a << std::endl;\
+	return (0);\
+\}\
+\
+What is stream:\
+	-> a stream is the flow of character that goes to an output device or comes from an Input device. Such as keyboard and screen. the word stream suggest that\
+	these characters are generated or consumed sequentially.in another words stream is a data path that passes data in both directions between a stream driver in the\
+	kernel space and the process in the user space.\
+I/O:\
+	in order to perform input/output operation in c++ we need to include one of the standard library such as iostream. An iostream is a standard library that facilitate the\
+	usage of input/output operation with the most fundamental types the istream and ostream which are the fundamental stream classes istream are used for input stream\
+	and ostream are used for output streams the example of the istream is cin object and the example of ostream is cout object. In iostream we have 4 I/O object.\
+	in input operation we use cin object of the istream stream class and for output we use the cout and cerr and clog objects of ostream stream class.\
+\
+EXPLANATION OF FIRST PROGRAM:\
+	the first statement is an expression that has the << operator with their operands. So the << operator are called "output/insertion operator" which take two operand\
+	the left operand must be an ostream object and the right operand is a value to be printed. It write the value to the given ostream (because the ostream has 3 types of\
+	of output object (cout, cerr, clog)) then it return its left-hand operand because of this return behavior we can print multiple values in the same statement by chaining\
+	all the output request.\
+	instead of printing values we have special values can be used such as endl, setprecision() and more are called manipulator. Manipulator are helper functions used\
+	to control the input/output stream. Endl as an example is a manipulator that have the effect of ending the current line and flushing the buffer associated with\
+	that device ensuring all the output generated by the program are written to the output stream.ending the current line can be done in two ways the first way is \
+	by written endl at the end or by written a newline as a last value on the statement. But to ensure the data is flushed at the time that you write values only use\
+	the endl the final value.\
+\
+NAMESPACE:\
+	namespace is a process of naming a region (often the global scope) that refer to the scope of multiple identifiers like variables and functions or another\
+	namespaces as well. Namespaces allows us to organize code and prevent a name collision.\
+	USE CASE EXAMPLE:\
+		----> suppose we are working on a project that depend on an external library of course it has some functions and global variables and so on but when\
+			we on our code we might implementing a function with the same name as the library has so with this senario we had a compilition error because\
+			of redefinition of function, So to quickly solve this problem we need to put out own funcition definition inside a namespace and when we need it\
+			we invoke it depend on their namespace. All this are done as follow:\
+		1st: we need to create a namespace for our identifier (function)\
+			namespace _our_name_space\
+			\{\
+				//function definition.\
+			\}\
+		2nd: invoke the function using the namespace:\
+			in order to accomplish this we need the :: operator this operator require two operand the left-hand operator is the namespace where the right-hand\
+			operand are defined which means the scope of the right-hand operand. This are done as follow:\
+			_our_name_space::function_name;\
+	NAMESPACE KEY POINT:\
+		- namespace definition should be the global scope or inside a namespace scope. This means that you cannot define a namespace inside a function scope.\
+		- we have the ability to extend an existing namespace by reopening it with the same name as before and the name shouldn't be an alias name\
+		- namespace body represent the scope of all  identifiers inside that namespace.\
+		- a member (variable, function, class) is declared in a namespace can be defined outside namespace scope just by using explicitly qualification.\
+			NOTE: definition of those declared members are allowed only if definition happen after the point of declaration or at namespace scope or\
+				in a namespace that enclose the original namespace and the global namespace as well.\
+\
+UNNAMED NAMESPACES:\
+	also called anonymous namespace is a namespace that is define without a name, this definition implicitly have a unique name that given by the compiler which mean\
+	the first unnamed definition are done within a file the compiler give it a unique name in order to distinguish it between other unnamed namespace resided on other\
+	files which means also that every subsequent definition of unnamed it belongs to the first unnamed namespace. like we did on named namespace we can reopening a namespace\
+	to add more members. and also implicitly the compiler does the using namespace directive which allows us to use the names without using their qualifiers.\
+\
+	benefits of unnamed namespace:\
+		-> achieving internal linkage which means that defining an unnamed namespace ensure that all the internal name that are defined on that namespace scope\
+		is restricted to be used in the file where it is defined this is called "TRANSLATION UNIT". By this we can achieve the same behavior of static keyword\
+		but the unnamed namespace have the ability to combine all the entities that should be used on just that file rather than individually mark all the declaration\
+		as static.\
+		-> code organization.\
+		-> preventing name collision between translation units.\
+\
+USING KEYWORD:\
+	USING-DECLARATION:\
+		-> using-declaration is a keyword that introduce a member of a namespace into the scope of where the using-declaration appears.\
+		which make the member accessible without needing to qualify it explicitly. Using it make the code organized and readable.\
+		-> using-declaration can be used to introduce a member into a block scope. Or introduce a base class member into derived class.\
+	USINNG-DIRECTIVE:\
+		-> like using keyword the using-directive are used only in namespace scope and block scope but it doesn't introduce name like using-declaration\
+		instead it make all the member available for access from the specified namespace (when the compiler meet a name it knows about the scope of the\
+		its definition and look for it).\
+		key_POINT:\
+			- using-directive doesn't bring/add any name from the specified namespace instead the compiler knows about the namespace to use for lookup.\
+			- when we use using-directive we can still declaring identical names form those who's  available to us.\
+			- when we use using-directive for a namespace and this namespace are performed using-directive all the members of second and the first namespace\
+			are available to us.\
+	ALIAS:\
+		-> we can use an alias of a namespace for some reason such as making a shortcut for a bigger namespace or nested namespaces name can be done with namespace aliases\
+			syntax: namespace "alias name" = namespace.\
+HEADER FILES:\
+	- NAME: usually the name of the header file derived from the name of the class that is defined inside it. (Way for organization and maintaining c++ code.) \
+	- as programers we used the common header file  suffix like .H or .h or .hxx or .hpp. this suffix are agreed upon programmers it doesn't matter how we name\
+		our header files but for good practice we use this conventions.\
+	- standard libraries are headers have no suffix (extension).\
+\
+
+\f3\b \cf4 \cb5 CLASSES:
+\f0\b0 \cf0 \cb1 \
+	Definition:\
+			generally the class are define with class keyword at the beginning followed by the name of the class and the body of the class which have a set of \
+			members (data member and member function) that ether declared or defined. every member in the class (data/function) are associated with an access level\
+			the keywords of those levels  can occur in any order and can be repeated.\
+		- keywords are:\
+			public: members are accessible from anywhere in the program\
+			private: members are accessible only within the same class, so they cannot be modified directly from outside\
+				the class, and by doing this we enable encapsulation. \
+			protected: members are accessible only to  derived class.\
+		def: access specifier are keyword used to define the accessibility of members within a class.\
+	* Classes Key Point:\
+		- once the class are defined the all the member of that class have access to all names the class defined.\
+		- a local class (a class defined inside a member function) have access all the names that the member function has.\
+		- a class have defined with the keyword \'93class\'94 all defined members are by default private, but If we define a class with struct keyword\
+			all the defined members are by default public. we can change this behavior by using the access specifiers (private, protected, public).\
+		- accessibility are applies to all names regardless of their origin, because we have the ability to typedef names and using it in different access level.\
+		- the access level restrict access from to the members from outside class but it doesn\'92t mean that it is hidden from the compiler instead it is visible\
+			in order to resolve names (name lookup) in overload resolution and implicit conversions and lastly check the access of the member and of course if not\
+			error are occur.\
+		- a class should be defined before the definition of the member functions.\
+	NOTE: \
+		conflict may occur when we declare a variable  or function  in the same scope of  with the same name as class type  we need to explicitly provide the class keyword\
+		to ensure preventing any conflict/ambiguity.\
+\
+	* Best Practice For Classes:\
+		- classes usually defined in a header file while definition of the non-inline methods and any static member is in a corresponding source file.\
+		- its good practice to make all the data members associated with a private access level and if needed you can give the access to them by using\
+			a public getters and setters methods. In this way we achieve the principle of encapsulation which is the process of making the internal\
+			data hidden.\
+		- it also good practice to make member functions that do not change any data member of the object as being const, which improve the code readability.\
+CONSTUCTORS:\
+	* Def: constructor is a special member function have a special syntax which is automatically called when  an object of defined class are created.\
+	* Syntax:  defining a constructor must have the same name as defined class which doesn\'92t have a return value.\
+	* key point:\
+		- constructor cannot be called directly (explicitly) instead it is called when a an object is created such as stack or heap object definition or in copy constructor\'92s.\
+		- constructor that takes  another object of the same type as an argument are called copy constructor or move constructor.\
+		- constructor that called without any argument are called default  constructor.\
+\
+\
+
+\f3\b \cf6 \cb7 STATIC DATA MEMBERS:
+\f0\b0 \cf0 \cb1 \
+	* def: is a data member that bund with the class rather than the instance of that class (object of that class) which means that is independent variable,\
+		which its declaration are inside the class definition preceded with the keyword static. and its definition are outside of the class scope.\
+	* key point\
+		- static members have static storage duration which means the lifetime of the that member are allocated when the program start and it is deallocated \
+			when the program terminate.\
+		-  static keyword are only used when declaring data member not with the definition of it.\
+		- we can use two ways to access/refer the static data member, first is by using the qualified name  :: (scope operator) because it is independent (in case we didn\'92t define any object yet)\
+			second is by using the member access expression. (When we defined at leas one object).\
+		- access specifiers are applied to the static data members.\
+		- only one instance of the static data member in the entire program with static storage duration.\
+		- static data member of a class in a namespace scope have external linkage if the class itself have external linkage.\
+		- local classes and unnamed classes cannot have static data member. Because static data member require external linkage and its definition must be in a global memory\
+			and the second reason of the unnamed classes because it doesn\'92t have a name to access and define the static data member.\
+
+\f3\b \cf6 \cb7 STATIC MEMBER FUNCTION:
+\f0\b0 \cf0 \cb1 \
+	*def: the same as static data member it is a function that are declared with static keyword which belong to the class rather than the object which means we can invoke a static member \
+		function without need to an object.\
+	*key point:\
+		- static member functions doesn\'92t have this pointer because we can invoke it without an object are created and this pointer is a pointer that  refer to the current object created.\
+		- static member function cannot access to a non-static data member, the reason also behind we can use the static member function without object definition.\
+		- access specifier are applied to the static member functions.\
+		- static member function cannot be const.\
+		- we can store the address of a static member function in a regular pointer to function but we cannot use a pointer to member function with the exception if we had\
+			an instance of the class that belongs.\
+		- we can access to the a static member function with the scope resolution operator when don\'92t have an instance of a class as well as with  member access operator.\
+	*best practice: it\'92s good to make member functions that don\'92t access to data members as static.\
+\
+
+\f3\b \cf8 \cb9 Const Data Members:
+\f0\b0 \cf0 \cb1 \
+	*def: Is type qualifier keyword that make data member immutable which  means after members is created and initialized it cannot modified. \
+	*key point:\
+		- const data members can be initialized only with initialization list in constructor.\
+		- \
+	*best practice: since when we have a member with no need for assignment we should label it const this may enhance the compilation process\
+		as a result of optimization that are made by the compiler and make an attention to the reader or who need to modify the code to be aware\
+		that member shouldn\'92t be modified.\
+since when we have a member with no need for assignment we should label it const this may enhance the compilation process\
+		and make an attention to the reader or who need to modify the code to be aware that member shouldn\'92t be modified.\
+\
+
+\f3\b \cf8 \cb10 Const Member Functions:
+\f0\b0 \cf0 \cb1 \
+	*def: const member functions are functions that ensure the immutability of the data members of the object which means they cannot modify whether const or non-const\
+		data member with an exception if the data member is mutable. If some of them try to do this the compiler  will complain with an error.\
+	*key_point:\
+		- const member functions cannot modify a non-const and non-mutable data member.\
+		- in case if the object are defined with const-qualified only const member function we can call, to ensure that the object are not modified.\
+		- this pointer are cv-qualified as member function does which mean if the member function are const-qualified this pointer are also const-qualified.\
+		- const member function cannot be static because it is redundant in other words static member function.\
+		- const member  function can be overloaded based on their cv-qualifiers.\
+	*best practice:it\'92s good practice to make member functions that do not change any data member of the object as being const, which improve the code readability.\
+\
+\
+\
+\
+Definitions:\
+	-> expressions: is a combination of operators and variables and function call as there operands that produce a value when it is evaluated.\
+\pard\pardeftab720\partightenfactor0
+
+\f1 \cf3 \expnd0\expndtw0\kerning0
+Classes define concepts; objects contain real bits
+\f0 \cf0 \kerning1\expnd0\expndtw0 \
+\
+\
+\
+THIS pointer: is a pointer that point to an instance of a Classe that belong to the member function that was called, it is accessible only within non-static member functions.\
+	* this key point:  THIS in not part of the object but when a non-static member function are called the compiler pass it to that  member function a hidden argument to refer\
+		the address of that instance which the member function belongs.\
+\
+\
+OTHERS:\
+	storage class specifiers: are used to control the storage duration (the life time of a variable) and visibility of variables (scope of the variable and linkage properties)\
+	Ex:\
+		- static: used to modify the storage duration like if we define a local variable as static as well as data members. Also in case if we declare&define regular function\
+				as static we need to ensure internal linkage instead of external linkage. \
+		- extern: used for variable declaration that provide external linkage (which would be shared among other files )\
+	type qualifiers: are used to modify the behavior of the type (variable)  or data member or member functions by instructing the compiler about some restriction that should be applied\
+		to the qualified type.\
+	Ex:\
+		- mutable: keyword used only for data members that allows data member changed even if the object are defined as const. \
+		- const: used to restrict the qualified type to immutable which means the object cannot be changed after the initialization are made.\
+		- volatile: used to inform the compiler the qualified name are changeable by external factors in order to disable the compiler optimization\
+				which mean the compiler should fetch the type data every time are used.\
+	\
+\
+What does this program do (procedural)\
+\pard\pardeftab720\partightenfactor0
+
+\f1 \cf3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec3 What real-world objects am I modeling (OOP)}
