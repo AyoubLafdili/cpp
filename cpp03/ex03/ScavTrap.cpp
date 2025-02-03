@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 18:01:38 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/02 12:51:06 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/03 12:21:03 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,9 @@ ScavTrap::ScavTrap() : ClapTrap()
 {
 	std::cout << GR << "[Constructor] " << END;
 	std::cout << "ScavTrap's Default!\n";
+	hit_point = 100;
+	energy_point = 50;
+	attack_damage = 20;
 }
 
 ScavTrap::ScavTrap(const std::string& name)
@@ -23,6 +26,9 @@ ScavTrap::ScavTrap(const std::string& name)
 {
 	std::cout << GR << "[Constructor] " << END;
 	std::cout << "ScavTrap's String!\n";
+	hit_point = 100;
+	energy_point = 50;
+	attack_damage = 20;
 }
 
 ScavTrap::ScavTrap(const ScavTrap& cpy) : ClapTrap(cpy)
@@ -49,21 +55,21 @@ ScavTrap::~ScavTrap()
 void ScavTrap::attack(const std::string& target)
 {
 	std::cout << GR << "[attack] " << END;
-	if (getHitPoint() == 0 || getEnergyPoint() == 0)
+	if (hit_point == 0 || energy_point == 0)
 	{
 		std::cout << "ScavTrap: Not enough energy";
 		std::cout << " Or hit points to attack!\n";
 		return ;
 	}
-	std::cout << "ScavTrap " << getName();
+	std::cout << "ScavTrap " << name;
 	std::cout << " attacks " << target;
-	std::cout << ", causing " << getAttackDamage();
+	std::cout << ", causing " << attack_damage;
 	std::cout << " points of damage!\n";
-	if (getAttackDamage() > getHitPoint())
-		setHitPoint(0);
+	if (attack_damage > hit_point)
+		hit_point = 0;
 	else
-		setHitPoint(getHitPoint() - getAttackDamage());
-	setEnergyPoint(getEnergyPoint() - 1);
+		hit_point -= attack_damage;
+	energy_point--;
 }
 
 void ScavTrap::guardGate() const

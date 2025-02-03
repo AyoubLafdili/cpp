@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/30 22:42:55 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/02 12:43:55 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/03 12:08:34 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 ClapTrap::ClapTrap()
 	:   hit_point(10),
 		energy_point(10),
-		attack_damage(0) 
+		attack_damage(0)
 {
 	std::cout << GR << "[Constructor] " << END;
 	std::cout << "ClapTrap's Default!\n";

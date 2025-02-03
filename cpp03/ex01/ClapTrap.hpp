@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/29 23:16:13 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/02 10:23:46 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/03 11:42:09 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,17 +21,11 @@
 
 class ClapTrap
 {
-	private:
+	protected:
 		std::string name;
 		unsigned hit_point;
 		unsigned energy_point;
 		unsigned attack_damage;
-		
-	protected:
-		void	setHitPoint(unsigned hitPt);
-		void	setEnergyPoint(unsigned engPt);
-		void 	setAttackDamage(unsigned atkDmg);
-		void	setName(const std::string& name);
 
 	public:
 		ClapTrap();
@@ -40,7 +34,7 @@ class ClapTrap
 		ClapTrap& operator=( const ClapTrap& rhs );
 		~ClapTrap();
 		
-		virtual void attack( const std::string& target );
+		void attack( const std::string& target );
 		void takeDamage( unsigned int amount );
 		void beRepaired( unsigned int amount );
 		

@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 21:28:12 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/02 12:52:16 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/03 11:56:55 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ class FragTrap : virtual public ClapTrap
         FragTrap& operator=(const FragTrap& cpy);
         ~FragTrap();
 
-        void    attack ( const std::string& target );
         void    highFivesGuys( void ) const;
 };
 

@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 21:28:09 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/02 12:52:16 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/03 12:16:56 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,9 @@ FragTrap::FragTrap() : ClapTrap()
 {
     std::cout << GR << "[Constructor] " << END;
 	std::cout << "FragTrap's Default!\n";
+	hit_point = 100;
+	energy_point = 100;
+	attack_damage = 30;
 }
 
 FragTrap::FragTrap(const std::string& name)
@@ -23,6 +26,9 @@ FragTrap::FragTrap(const std::string& name)
 {
 	std::cout << GR << "[Constructor] " << END;
 	std::cout << "FragTrap's String!\n";
+	hit_point = 100;
+	energy_point = 100;
+	attack_damage = 30;
 }
 
 FragTrap::FragTrap(const FragTrap& cpy) : ClapTrap(cpy)
@@ -47,29 +53,9 @@ FragTrap::~FragTrap()
 	std::cout << "FragTrap!" << std::endl;
 }
 
-void FragTrap::attack(const std::string& target)
-{
-	std::cout << GR << "[attack] " << END;
-    if (getHitPoint() == 0 || getEnergyPoint() == 0)
-	{
-		std::cout << "FragTrap: Not enough energy";
-		std::cout << " Or hit points to attack!\n";
-		return ;
-	}
-	std::cout << "FragTrap " << getName();
-	std::cout << " attacks " << target;
-	std::cout << ", causing " << getAttackDamage();
-	std::cout << " points of damage!\n";
-	if (getAttackDamage() > getHitPoint())
-		setHitPoint(0);
-	else
-		setHitPoint(getHitPoint() - getAttackDamage());
-	setEnergyPoint(getEnergyPoint() - 1);
-}
-
 void FragTrap::highFivesGuys() const
 {
 	std::cout << GR << "[highFivesGuys] " << END;
-    std::cout << "FragTrap: " << getName();
+    std::cout << "FragTrap: " << name;
 	std::cout << " HIGH FIVE GUYS!" << std::endl;
 }

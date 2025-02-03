@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 18:01:35 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/02 12:50:35 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/02 12:50:08 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ class ScavTrap : public ClapTrap
 {
 	public:
 		ScavTrap();
-		ScavTrap(const std::string& name);
+		ScavTrap( const std::string& name );
 		ScavTrap( const ScavTrap& cpy );
 		ScavTrap& operator=( const ScavTrap& rhs );
 		~ScavTrap();

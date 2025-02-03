@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 18:05:53 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/02 12:42:54 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/03 12:57:06 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ DiamondTrap::DiamondTrap()
 {
 	std::cout << GR << "[Constructor] " << END;
 	std::cout << "DiamondTrap's Default!\n";
+	energy_point = 50;
 }
 
 DiamondTrap::DiamondTrap( const std::string& name )
@@ -28,6 +29,7 @@ DiamondTrap::DiamondTrap( const std::string& name )
 {
 	std::cout << GR << "[Constructor] " << END;
 	std::cout << "DiamondTrap's String!\n";
+	energy_point = 50;
 	this->name = name;
 }
 

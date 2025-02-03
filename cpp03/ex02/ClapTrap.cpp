@@ -6,25 +6,25 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/30 22:42:55 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/02 12:43:19 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/03 12:15:49 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ClapTrap.hpp"
 
 ClapTrap::ClapTrap()
-	:   hit_point(100),
-		energy_point(50),
-		attack_damage(30) 
+	:   hit_point(10),
+		energy_point(10),
+		attack_damage(0)
 {
 	std::cout << GR << "[Constructor] " << END;
 	std::cout << "ClapTrap's Default!\n";
 }
 
 ClapTrap::ClapTrap(const std::string& name)
-	:   hit_point(100),
-		energy_point(50),
-		attack_damage(30)
+	:   hit_point(10),
+		energy_point(10),
+		attack_damage(0)
 {
 	std::cout << GR << "[Constructor] " << END;
 	std::cout << "ClapTrap's String!\n";
@@ -110,26 +110,6 @@ void ClapTrap::takeDamage(unsigned int amount)
 		hit_point = 0;
 	else
 		hit_point -= amount;
-}
-
-void ClapTrap::setHitPoint(unsigned hitPt)
-{
-	this->hit_point = hitPt;
-}
-
-void ClapTrap::setEnergyPoint(unsigned engPt)
-{
-	this->energy_point = engPt;
-}
-
-void ClapTrap::setAttackDamage(unsigned atkDmg)
-{
-	this->attack_damage = atkDmg;
-}
-
-void ClapTrap::setName(const std::string& name)
-{
-	this->name = name;
 }
 
 int ClapTrap::getHitPoint() const
