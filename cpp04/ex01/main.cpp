@@ -14,14 +14,8 @@
 # include "Cat.hpp"
 # include "Animal.hpp"
 
-void f()
-{
-	system("leaks Brain");
-}
-
 int main()
 {
-	atexit(f);
 	const int animal_size = 4;
 	const Animal *arr[animal_size];
 
