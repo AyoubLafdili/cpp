@@ -12,13 +12,15 @@
 
 #include "AAnimal.hpp"
 
-AAnimal::AAnimal() : type("AAnimal")
+AAnimal::AAnimal()
+	:	type("AAnimal")
 {
 	std::cout << GR << "[Constructor] " << END;
 	std::cout << "AAnimal's Default" << std::endl;
 }
 
-AAnimal::AAnimal(const AAnimal& cpy) : type(cpy.getType())
+AAnimal::AAnimal(const AAnimal& cpy)
+	:	type(cpy.getType())
 {
 	std::cout << GR << "[Copy Constructor] " << END;
 	std::cout << "AAnimal" << std::endl;

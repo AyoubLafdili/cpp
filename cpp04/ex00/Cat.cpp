@@ -19,11 +19,11 @@ Cat::Cat()
 	type = "Cat";
 }
 
-Cat::Cat(const Cat& cpy) : Animal(cpy)
+Cat::Cat(const Cat& cpy)
+	: Animal(cpy)
 {
 	std::cout << GR << "[Copy Constructor] " << END;
 	std::cout << "Cat" << std::endl;
-	type = cpy.getType();
 }
 
 Cat& Cat::operator=(const Cat& rhs)

@@ -26,7 +26,6 @@ Cat::Cat(const Cat& cpy)
 {
 	std::cout << GR << "[Copy Constructor] " << END;
 	std::cout << "Cat" << std::endl;
-	this->type = cpy.getType();
 }
 
 Cat& Cat::operator=(const Cat& rhs)

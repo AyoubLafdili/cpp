@@ -26,7 +26,6 @@ Dog::Dog(const Dog& cpy)
 {
 	std::cout << GR << "[Copy Constructor] " << END;
 	std::cout << "Dog" << std::endl;
-	type = "Dog";
 }
 
 Dog& Dog::operator=(const Dog& rhs)

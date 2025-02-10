@@ -43,7 +43,7 @@ void nonPoly()
 	std::cout << " NON-POLY TEST ";
 	std::cout << "=====================\n\n" << END;
 	const WrongAnimal* meta = new WrongAnimal();
-	const Animal* cat_base = new Cat();
+	const WrongAnimal* cat_base = new WrongCat();
 
 	std::cout << "cat_base TYPE: " << cat_base->getType() << std::endl;
 
@@ -57,6 +57,6 @@ void nonPoly()
 int main()
 {
 	poly();
-	nonPoly();	
+	nonPoly();
 	return (0);
 }

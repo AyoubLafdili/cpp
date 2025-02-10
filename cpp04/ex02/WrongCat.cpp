@@ -16,14 +16,14 @@ WrongCat::WrongCat()
 {
 	std::cout << GR << "[Constructor] " << END;
 	std::cout << "WrongCat's Default" << std::endl;
-	type = "WrongCAT";
+	type = "WrongCat";
 }
 
-WrongCat::WrongCat(const WrongCat& cpy) : WrongAnimal(cpy)
+WrongCat::WrongCat(const WrongCat& cpy)
+	:	WrongAnimal(cpy)
 {
 	std::cout << GR << "[Copy Constructor] " << END;
 	std::cout << "WrongCat" << std::endl;
-	type = "WrongCAT";
 }
 
 WrongCat& WrongCat::operator=(const WrongCat& rhs)

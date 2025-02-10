@@ -19,11 +19,11 @@ Dog::Dog()
 	type = "Dog";
 }
 
-Dog::Dog(const Dog& cpy) : Animal(cpy)
+Dog::Dog(const Dog& cpy)
+	:	Animal(cpy)
 {
 	std::cout << GR << "[Copy Constructor] " << END;
 	std::cout << "Dog" << std::endl;
-	type = "Dog";
 }
 
 Dog& Dog::operator=(const Dog& rhs)
