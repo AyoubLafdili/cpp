@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/08 18:03:16 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/10 00:00:50 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/10 19:11:34 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ class AMateria
 {
 	protected:
 		std::string type;
+
 	public:
 		AMateria();
 		AMateria(std::string const & type);

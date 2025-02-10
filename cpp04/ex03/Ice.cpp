@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/08 18:34:32 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/09 20:21:56 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/10 19:13:23 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ Ice::Ice()
 }
 
 Ice::Ice(const std::string& type)
-	: AMateria(type) //!check if it is correct!
+	: AMateria(type)
 {}
 
 Ice::Ice(const Ice& cpy)
@@ -38,7 +38,13 @@ Ice::~Ice()
 
 AMateria* Ice::clone() const
 {
-	return (new Ice());
+	AMateria *cloned = new (std::nothrow) Ice();
+	if (!cloned)
+	{
+		std::cout << "Allocation Failed!\n";
+		exit(1);
+	}
+	return (cloned);
 }
 
 void Ice::use(ICharacter& target)

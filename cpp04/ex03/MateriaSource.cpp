@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 13:00:58 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/09 21:58:35 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/10 19:14:05 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,5 +64,5 @@ AMateria* MateriaSource::createMateria(std::string const & type)
 		if (mtBuff[i] && mtBuff[i]->getType() == type)
 			return (mtBuff[i]->clone());
 	}
-	return (NULL);//!
+	return (NULL);
 }

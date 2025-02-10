@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/08 19:05:10 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/09 21:46:30 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/10 19:18:36 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ class Character : public ICharacter
 		std::string name;
 		AMateria    *inv[4];
 		AMateria    *buff[4];
+	
 	public:
 		Character();
 		Character(const std::string& name);

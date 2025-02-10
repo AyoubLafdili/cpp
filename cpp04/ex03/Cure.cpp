@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/08 18:59:22 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/09 20:21:49 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/10 19:13:12 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ Cure::Cure()
 }
 
 Cure::Cure(const std::string& type)
-	: AMateria(type) //!check if it is correct!
+	: AMateria(type)
 {}
 
 Cure::Cure(const Cure& cpy)
@@ -38,7 +38,13 @@ Cure::~Cure()
 
 AMateria* Cure::clone() const
 {
-	return (new Cure());
+	AMateria *cloned = new (std::nothrow) Cure();
+	if (!cloned)
+	{
+		std::cout << "Allocation Failed!\n";
+		exit(1);
+	}
+	return (cloned);
 }
 
 void Cure::use(ICharacter& target)

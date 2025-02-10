@@ -6,7 +6,7 @@
 #    By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/07 16:45:28 by alafdili          #+#    #+#              #
-#    Updated: 2025/02/09 23:35:59 by alafdili         ###   ########.fr        #
+#    Updated: 2025/02/10 19:16:08 by alafdili         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ CC = c++
 
 RM = rm -f
 
-FLAGS =  -Wall -Wextra -std=c++98 -g -fsanitize=address
+FLAGS =  -Wall -Wextra -Werror -std=c++98
 
 SRC =	main.cpp AMateria.cpp Character.cpp Cure.cpp Ice.cpp \
 		MateriaSource.cpp
