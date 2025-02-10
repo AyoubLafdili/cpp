@@ -21,7 +21,7 @@ FLAGS =  -Wall -Wextra -Werror -std=c++98
 SRC =	main.cpp AAnimal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp \
 		WrongCat.cpp Brain.cpp
 
-HDR = 	AAnimal.hpp Dog.hpp Cat.cpp WrongAnimal.hpp WrongCat.hpp \
+HDR = 	AAnimal.hpp Dog.hpp Cat.hpp WrongAnimal.hpp WrongCat.hpp \
 		Brain.hpp
 
 OBJ = $(SRC:%.cpp=%.o)

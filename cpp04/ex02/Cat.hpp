@@ -13,6 +13,7 @@
 #ifndef CAT_HPP
 # define CAT_HPP
 
+# include <cstdlib>
 # include "Brain.hpp"
 # include "AAnimal.hpp"
 
