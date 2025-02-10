@@ -6,7 +6,7 @@
 /*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/07 17:25:08 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/08 15:51:45 by alafdili         ###   ########.fr       */
+/*   Updated: 2025/02/10 17:37:45 by alafdili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,20 +16,22 @@
 
 int main()
 {
-	const int animal_size = 4;
-	const Animal *arr[animal_size];
+	const int		animal_size = 4;
+	const Animal	*arr[animal_size];
 
 	for (int i = 0; i < animal_size; i++)
 	{
 		if (i < animal_size / 2)
-			arr[i] = new Dog();
+			arr[i] = new (std::nothrow) Dog();
 		else
-			arr[i] = new Cat();
+			arr[i] = new (std::nothrow) Cat();
 	}
 
 	for (int i = 0; i < animal_size; i++)
-		arr[i]->makeSound();
+		if (arr[i])
+			arr[i]->makeSound();
 
 	for (int i = 0; i < animal_size; i++)
 		delete arr[i];
+	return (0);
 }

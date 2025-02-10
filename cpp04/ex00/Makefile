@@ -6,7 +6,7 @@
 #    By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/02/07 16:45:28 by alafdili          #+#    #+#              #
-#    Updated: 2025/02/07 21:39:13 by alafdili         ###   ########.fr        #
+#    Updated: 2025/02/10 17:47:11 by alafdili         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,7 +18,8 @@ RM = rm -f
 
 FLAGS =  -Wall -Wextra -Werror -std=c++98
 
-SRC = main.cpp Animal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp WrongCat.cpp
+SRC =	main.cpp Animal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp \
+		WrongCat.cpp
 
 HDR =  Animal.hpp Dog.hpp Cat.cpp WrongAnimal.hpp WrongCat.hpp 
 
