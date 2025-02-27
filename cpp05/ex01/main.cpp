@@ -1,34 +1,26 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   main.cpp                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/17 17:54:31 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/17 22:36:11 by alafdili         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-# include "Bureaucrat.hpp"
 # include <iostream>
+# include "Form.hpp"
+# include "Bureaucrat.hpp"
 
 int main()
 {
 	try
 	{
-		Bureaucrat obj("ayoub", 140);
-		for (int i = 0; i != 10; i++)
-			obj.gradeDecrement();
-		std::cout << obj;
-		for (int i = 0; i != 149; i++)
-			obj.gradeIncrement();
-		std::cout << obj;
-			
+		Bureaucrat	employ("Someone", 1);
+		Form		form("construction request", 50, 30);
+	
+		std::cout << employ << std::endl;
+		std::cout << form << std::endl;
+		
+		employ.signForm(form);
+		
+		std::cout << form << std::endl;
 	}
 	catch (const std::exception& e)
 	{
-		std::cout << e.what() << std::endl;
-		return (0);
+		std::cout << RD << e.what() << END;
+		std::cout << std::endl;
+		return (1);
 	}
+	return (0);
 }

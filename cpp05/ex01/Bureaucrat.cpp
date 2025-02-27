@@ -1,17 +1,6 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   Bureaucrat.cpp                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: alafdili <alafdili@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/17 17:54:19 by alafdili          #+#    #+#             */
-/*   Updated: 2025/02/17 22:37:37 by alafdili         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
-# include "Bureaucrat.hpp"
 # include <iostream>
+# include "Form.hpp"
+# include "Bureaucrat.hpp"
 
 Bureaucrat::Bureaucrat()
 	:	mName("Bureaucrat"),
@@ -22,9 +11,9 @@ Bureaucrat::Bureaucrat(const std::string& name, int grade)
 	:	mName(name)
 {
 	if (grade > 150)
-		throw GradeTooLowException("Given grade is too low!");
+		throw GradeTooLowException();
 	else if (grade < 1)
-		throw GradeTooHightException("Given grade is too hight!");
+		throw GradeTooHightException();
 	mGrade = grade;
 }
 
@@ -44,7 +33,23 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat& rhs)
 Bureaucrat::~Bureaucrat()
 {}
 
-unsigned	Bureaucrat::getGrade() const
+Bureaucrat::GradeTooLowException::~GradeTooLowException() throw()
+{}
+
+Bureaucrat::GradeTooHightException::~GradeTooHightException() throw()
+{}
+
+const char* Bureaucrat::GradeTooLowException::what() const throw()
+{
+	return ("Bureaucrat, GRADE TO LOW!");
+}
+
+const char* Bureaucrat::GradeTooHightException::what() const throw()
+{
+	return ("Bureaucrat, GRADE TO HIGHT!");
+}
+
+int	Bureaucrat::getGrade() const
 {
 	return (this->mGrade);
 }
@@ -57,21 +62,44 @@ std::string	Bureaucrat::getName() const
 void Bureaucrat::gradeIncrement()
 {
 	if (mGrade == 1)
-		throw GradeTooHightException("Grade up? Denied!");
+		throw GradeTooHightException();
 	mGrade--;
 }
 
 void Bureaucrat::gradeDecrement()
 {
 	if (mGrade == 150)
-		throw GradeTooLowException("Grade down? Denied!");
+		throw GradeTooLowException();
 	mGrade++;
 }
 
+void Bureaucrat::signForm(Form& form) const
+{
+	std::cout << BL << "[signForm] " << END;
+	try
+	{
+		form.beSigned(*this);
+	}
+	catch (const std::exception& e)
+	{
+		std::cout << BL << this->mName << END;
+		std::cout << " couldn't sign ";
+		std::cout << BL << form.getName() << END;
+		std::cout << " because ";
+		std::cout << RD << e.what() << END;
+		std::cout << std::endl;
+		return ;
+	}
+	std::cout << BL << this->mName << END;
+	std::cout << " signed ";
+	std::cout << BL << form.getName() << END;
+	std::cout << std::endl;
+}
 
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& obj)
 {
-	out << obj.getName() << ", bureaucrat grade ";
-	out << obj.getGrade() << std::endl;
+	out << BL << obj.getName() << END;
+	out << ", bureaucrat grade ";
+	out << BL << obj.getGrade() << END;
 	return (out);
 }
