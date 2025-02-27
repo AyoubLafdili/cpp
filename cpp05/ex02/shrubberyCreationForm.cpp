@@ -1,5 +1,5 @@
 # include <fstream>
-# include "shrubberyCreationForm.hpp"
+# include "ShrubberyCreationForm.hpp"
 
 ShrubberyCreationForm::ShrubberyCreationForm()
 	:   AForm("shrubbery creation", 145, 137),
@@ -27,9 +27,6 @@ ShrubberyCreationForm& ShrubberyCreationForm::operator=(const ShrubberyCreationF
 }
 
 ShrubberyCreationForm::~ShrubberyCreationForm()
-{}
-
-ShrubberyCreationForm::OpenFileExecption::~OpenFileExecption() throw()
 {}
 
 const char* ShrubberyCreationForm::OpenFileExecption::what() const throw()

@@ -32,12 +32,6 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat& rhs)
 Bureaucrat::~Bureaucrat()
 {}
 
-Bureaucrat::GradeTooLowException::~GradeTooLowException() throw()
-{}
-
-Bureaucrat::GradeTooHightException::~GradeTooHightException() throw()
-{}
-
 const char* Bureaucrat::GradeTooLowException::what() const throw()
 {
 	return ("GRADE TO LOW!");

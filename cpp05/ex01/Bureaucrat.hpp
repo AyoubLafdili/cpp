@@ -26,15 +26,13 @@ class Bureaucrat
 		class   GradeTooHightException : public std::exception
 		{
 			public:
-				~GradeTooHightException() throw();
-			const char *what() const throw();
+				const char *what() const throw();
 		};
 
 		class   GradeTooLowException : public std::exception
 		{
 			public:
-				~GradeTooLowException() throw();
-			const char * what() const throw();	
+				const char * what() const throw();	
 		};
 
 	void		gradeIncrement();

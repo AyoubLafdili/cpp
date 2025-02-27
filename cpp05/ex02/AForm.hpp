@@ -21,14 +21,12 @@ class AForm
 		class GradeTooLowExecption : public std::exception
 		{
 			public:
-				virtual ~GradeTooLowExecption() throw();
 				const char* what() const throw();
 		};
 
 		class GradeTooHightExecption : public std::exception
 		{
 			public:
-				virtual ~GradeTooHightExecption() throw();
 				const char* what() const throw();
 		};
 

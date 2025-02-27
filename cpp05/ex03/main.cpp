@@ -2,7 +2,7 @@
 # include "Intern.hpp"
 # include "Bureaucrat.hpp"
 # include "RobotomyRequestForm.hpp"
-# include "shrubberyCreationForm.hpp"
+# include "ShrubberyCreationForm.hpp"
 # include "PresidentialPardonForm.hpp"
 
 void shrubberyFunc(Intern& trainer, Bureaucrat& signer, Bureaucrat& executor)

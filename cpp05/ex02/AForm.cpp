@@ -37,16 +37,10 @@ AForm& AForm::operator=(const AForm& rhs)
 AForm::~AForm()
 {}
 
-AForm::GradeTooHightExecption::~GradeTooHightExecption() throw()
-{}
-
 const char* AForm::GradeTooHightExecption::what() const throw()
 {
 	return ("AForm, GRADE IS TOO HIGHT!");
 }
-
-AForm::GradeTooLowExecption::~GradeTooLowExecption() throw()
-{}
 
 const char* AForm::GradeTooLowExecption::what() const throw()
 {

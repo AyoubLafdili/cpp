@@ -18,7 +18,6 @@ class ShrubberyCreationForm : public AForm
         class OpenFileExecption : public std::exception
 		{
 			public:
-				virtual ~OpenFileExecption() throw();
 				const char* what() const throw();
 		};
 

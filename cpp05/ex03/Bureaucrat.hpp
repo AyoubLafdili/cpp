@@ -4,7 +4,7 @@
 # include <exception>
 # include <string>
 
-# define GR "\033[34m"
+# define BL "\033[34m"
 # define END "\033[0m"
 
 class AForm;

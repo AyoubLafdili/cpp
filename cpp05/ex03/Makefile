@@ -6,10 +6,10 @@ RM = rm -f
 
 FLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC =	main.cpp Bureaucrat.cpp AForm.cpp shrubberyCreationForm.cpp \
+SRC =	main.cpp Bureaucrat.cpp AForm.cpp ShrubberyCreationForm.cpp \
 		RobotomyRequestForm.cpp PresidentialPardonForm.cpp Intern.cpp
 
-HDR =	Bureaucrat.hpp AForm.hpp shrubberyCreationForm.hpp Intern.hpp \
+HDR =	Bureaucrat.hpp AForm.hpp ShrubberyCreationForm.hpp Intern.hpp \
 		RobotomyRequestForm.hpp PresidentialPardonForm.hpp
 
 OBJ = $(SRC:%.cpp=%.o)

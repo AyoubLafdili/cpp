@@ -37,16 +37,10 @@ Form& Form::operator=(const Form& rhs)
 Form::~Form()
 {}
 
-Form::GradeTooHightExecption::~GradeTooHightExecption() throw()
-{}
-
 const char* Form::GradeTooHightExecption::what() const throw()
 {
 	return ("Form, GRADE IS TOO HIGHT!");
 }
-
-Form::GradeTooLowExecption::~GradeTooLowExecption() throw()
-{}
 
 const char* Form::GradeTooLowExecption::what() const throw()
 {
