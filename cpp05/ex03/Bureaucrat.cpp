@@ -33,12 +33,6 @@ Bureaucrat& Bureaucrat::operator=(const Bureaucrat& rhs)
 Bureaucrat::~Bureaucrat()
 {}
 
-Bureaucrat::GradeTooLowException::~GradeTooLowException() throw()
-{}
-
-Bureaucrat::GradeTooHightException::~GradeTooHightException() throw()
-{}
-
 const char* Bureaucrat::GradeTooLowException::what() const throw()
 {
 	return ("Bureaucrat, GRADE TO LOW!");
@@ -80,15 +74,20 @@ void Bureaucrat::signForm(AForm& form) const
 	{
 		form.beSigned(*this);
 	}
-	catch (const std::exception& e)
+	catch (std::exception& e)
 	{
-		std::cout << this->mName << " couldn't sign ";
-		std::cout << form.getName() << " because ";
-		std::cout << e.what() << std::endl;
+		std::cout << BL << this->mName << END;
+		std::cout << " couldn't sign ";
+		std::cout << BL << form.getName() << END;
+		std::cout << " because ";
+		std::cout << RD << e.what() << END;
+		std::cout << std::endl;
 		return ;
 	}
-	std::cout << this->mName << " signed ";
-	std::cout << form.getName() << std::endl;
+	std::cout << BL << this->mName << END;
+	std::cout << " signed ";
+	std::cout << BL << form.getName() << END;
+	std::cout << std::endl;
 }
 
 void Bureaucrat::executeForm(AForm const& form) const
@@ -98,15 +97,20 @@ void Bureaucrat::executeForm(AForm const& form) const
 	{
 		form.execute(*this);
 	}
-	catch(std::exception& e)
+	catch (std::exception& e)
 	{
-		std::cout << this->mName << " couldn't execute ";
-		std::cout << form.getName() << " becuase ";
-		std::cout << e.what() << std::endl;
+		std::cout << BL << this->mName << END;
+		std::cout << " couldn't execute ";
+		std::cout << BL << form.getName() << END;
+		std::cout << " becuase ";
+		std::cout << RD << e.what() << END;
+		std::cout << std::endl;
 		return ;
 	}
-	std::cout << this->mName << " execute ";
-	std::cout << form.getName() << std::endl;
+	std::cout << BL << this->mName << END;
+	std::cout << " execute ";
+	std::cout << BL << form.getName() << END;
+	std::cout << std::endl;
 }
 
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& obj)

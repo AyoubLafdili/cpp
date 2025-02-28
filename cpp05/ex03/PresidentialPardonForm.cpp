@@ -7,7 +7,7 @@ PresidentialPardonForm::PresidentialPardonForm()
 {}
 
 PresidentialPardonForm::PresidentialPardonForm(const std::string& target)
-	:   AForm("presidential pardon",  25, 5),
+	:	AForm("presidential pardon",  25, 5),
 		mTarget(target)
 {}
 

@@ -13,7 +13,7 @@ AForm::AForm(const std::string& name, int grd2Sign, int grd2Execute)
 		mIsSigned(false),
 		mGradeToSign(grd2Sign),
 		mGradeToExecute(grd2Execute)
-{	
+{
 	if (grd2Execute < 1 || grd2Sign < 1)
 		throw GradeTooHightExecption();
 	if (grd2Execute > 150 || grd2Sign > 150)
@@ -37,24 +37,15 @@ AForm& AForm::operator=(const AForm& rhs)
 AForm::~AForm()
 {}
 
-AForm::GradeTooHightExecption::~GradeTooHightExecption() throw()
-{}
-
 const char* AForm::GradeTooHightExecption::what() const throw()
 {
 	return ("AForm, GRADE IS TOO HIGHT!");
 }
 
-AForm::GradeTooLowExecption::~GradeTooLowExecption() throw()
-{}
-
 const char* AForm::GradeTooLowExecption::what() const throw()
 {
 	return ("AForm, GRADE IS TOO LOW!");
 }
-
-AForm::UnsignedFormExecption::~UnsignedFormExecption() throw()
-{}
 
 const char* AForm::UnsignedFormExecption::what() const throw()
 {

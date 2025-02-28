@@ -13,7 +13,7 @@ Form::Form(const std::string& name, int grd2Sign, int grd2Execute)
 		mIsSigned(false),
 		mGradeToSign(grd2Sign),
 		mGradeToExecute(grd2Execute)
-{	
+{
 	if (grd2Execute < 1 || grd2Sign < 1)
 		throw GradeTooHightExecption();
 	if (grd2Execute > 150 || grd2Sign > 150)

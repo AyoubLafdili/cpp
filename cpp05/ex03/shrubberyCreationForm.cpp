@@ -29,9 +29,6 @@ ShrubberyCreationForm& ShrubberyCreationForm::operator=(const ShrubberyCreationF
 ShrubberyCreationForm::~ShrubberyCreationForm()
 {}
 
-ShrubberyCreationForm::OpenFileExecption::~OpenFileExecption() throw()
-{}
-
 const char* ShrubberyCreationForm::OpenFileExecption::what() const throw()
 {
 	return ("The Given File Cannot Be Opend!");
@@ -42,35 +39,40 @@ std::string ShrubberyCreationForm::getTarget() const
 	return (this->mTarget);
 }
 
+void ShrubberyCreationForm::writeTree(std::fstream& file, int length) const
+{
+	int middle = length / 2;
+
+	for (int i = 0; i < middle + (middle / 2); i++)
+	{
+		for (int j = 0; j < length; j++)
+		{
+			if (i < middle && j >= middle - i && j <= middle + i)
+				file << "#";
+			else if (j == middle)
+				file << "║";
+			else
+				file << " ";
+		}
+		file << std::endl;
+	}
+}
+
 void ShrubberyCreationForm::execute(Bureaucrat const& executor) const
 {
 	std::fstream	file;
-	int				tree_lenght = 50;
-	int				m = tree_lenght / 2;
 
 	try
 	{
 		AForm::execute(executor);
 	}
-	catch(std::exception& e)
+	catch (std::exception& e)
 	{
 		throw ;
 	}
 	file.open((this->mTarget + "_shrubbery").c_str(), std::fstream::out);
 	if (file.fail())
 		throw OpenFileExecption();
-	for (int i = 0; i < m + 10; i++)
-	{
-		for (int j = 0; j < tree_lenght; j++)
-		{
-			if (i < m && j >= m - i && j <= m + i)
-				file << "#";
-			else if (j == m)
-				file << "||";
-			else
-				file << " ";
-		}
-		file << std::endl;
-	}
+	writeTree(file, 20);
 	file.close();
 }

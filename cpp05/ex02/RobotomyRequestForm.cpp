@@ -6,16 +6,12 @@
 RobotomyRequestForm::RobotomyRequestForm()
 	:   AForm("robotomy request", 72, 45),
 		mTarget("Defualt")
-{
-	srand(time(NULL));
-}
+{}
 
 RobotomyRequestForm::RobotomyRequestForm(const std::string& target)
 	:   AForm("robotomy request", 72, 45),
 		mTarget(target)
-{
-	srand(time(NULL));
-}
+{}
 
 RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm& cpy)
 	:   AForm(cpy),
@@ -42,18 +38,22 @@ std::string RobotomyRequestForm::getTarget() const
 
 void RobotomyRequestForm::execute(Bureaucrat const& executor) const
 {
+	static bool set;
+	int succes_rate;
 
-	int time_to_succes = rand();
+	if (!set && (set = true))
+		std::srand(time(NULL));
+	succes_rate = rand();
 	try
 	{
 		AForm::execute(executor);
 	}
 	catch (std::exception& e)
 	{
-		throw;
+		throw ;
 	}
-	std::cout << "DtDtDtDtDt ..." << std::endl;
-	if (time_to_succes % 2 == 0)
+	std::cout << "tzzzzzzzzzzzzzzzz ..." << std::endl;
+	if (succes_rate % 2 == 0)
 	{
 		std::cout << mTarget << " has been robotomized";
 		std::cout << " successfully by " << executor.getName();

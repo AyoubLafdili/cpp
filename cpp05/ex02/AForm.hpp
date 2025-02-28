@@ -33,7 +33,6 @@ class AForm
 		class UnsignedFormExecption : public std::exception
 		{
 			public:
-				virtual ~UnsignedFormExecption() throw();
 				const char* what() const throw();
 		};
 

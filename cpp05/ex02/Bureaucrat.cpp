@@ -74,7 +74,7 @@ void Bureaucrat::signForm(AForm& form) const
 	{
 		form.beSigned(*this);
 	}
-	catch (const std::exception& e)
+	catch (std::exception& e)
 	{
 		std::cout << BL << this->mName << END;
 		std::cout << " couldn't sign ";
@@ -97,7 +97,7 @@ void Bureaucrat::executeForm(AForm const& form) const
 	{
 		form.execute(*this);
 	}
-	catch(std::exception& e)
+	catch (std::exception& e)
 	{
 		std::cout << BL << this->mName << END;
 		std::cout << " couldn't execute ";

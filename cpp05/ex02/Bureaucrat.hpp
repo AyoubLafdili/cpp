@@ -39,7 +39,7 @@ class Bureaucrat
 	void		gradeDecrement();
 	std::string	getName() const;
 	int			getGrade() const;
-	void		signForm(AForm& form) const;  //!const AForm&
+	void		signForm(AForm& form) const;
 	void 		executeForm(AForm const& form) const;
 };
 

@@ -21,13 +21,13 @@ class Bureaucrat
 		Bureaucrat& operator=(const Bureaucrat& rhs);
 		~Bureaucrat();
 
-		class   GradeTooHightException : public std::exception
+		class GradeTooHightException : public std::exception
 		{
 			public:
 				const char *what() const throw();
 		};
 
-		class   GradeTooLowException : public std::exception
+		class GradeTooLowException : public std::exception
 		{
 			public:
 				const char * what() const throw();

@@ -8,10 +8,10 @@ int main()
 {
 	try
 	{
-		Bureaucrat				signer("ayoub", 25);
-		Bureaucrat				executor("ali", 5);
+		Bureaucrat				signer("Ayoub", 25);
+		Bureaucrat				executor("Ali", 5);
 		ShrubberyCreationForm	ShrubberyForm ("File");
-		RobotomyRequestForm		robotomyForm ("Bender");
+		RobotomyRequestForm		robotomyForm ("Thrasher");
 		PresidentialPardonForm	presidentialForm ("Careless");
 	
 		std::cout << BL << "> " << END << ShrubberyForm << std::endl;

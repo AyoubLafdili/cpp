@@ -7,7 +7,7 @@ class ShrubberyCreationForm : public AForm
 {
     private:
         std::string mTarget;
-    
+        void writeTree(std::fstream& file, int length) const;
     public:
         ShrubberyCreationForm();
         ShrubberyCreationForm(const std::string& target);
@@ -18,7 +18,6 @@ class ShrubberyCreationForm : public AForm
         class OpenFileExecption : public std::exception
 		{
 			public:
-				virtual ~OpenFileExecption() throw();
 				const char* what() const throw();
 		};
 

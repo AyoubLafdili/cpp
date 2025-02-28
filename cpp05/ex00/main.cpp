@@ -19,7 +19,7 @@ int main()
 
 		std::cout << obj << std::endl;
 	}
-	catch (const std::exception& e)
+	catch (std::exception& e)
 	{
 		std::cout << RD << e.what() << END;
 		std::cout << std::endl;

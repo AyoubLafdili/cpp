@@ -23,13 +23,13 @@ class Bureaucrat
 		Bureaucrat& operator=(const Bureaucrat& rhs);
 		~Bureaucrat();
 
-		class   GradeTooHightException : public std::exception
+		class GradeTooHightException : public std::exception
 		{
 			public:
 				const char *what() const throw();
 		};
 
-		class   GradeTooLowException : public std::exception
+		class GradeTooLowException : public std::exception
 		{
 			public:
 				const char * what() const throw();	
@@ -39,7 +39,7 @@ class Bureaucrat
 	void		gradeDecrement();
 	std::string	getName() const;
 	int			getGrade() const;
-	void		signForm(Form& form) const; //! const Form&
+	void		signForm(Form& form) const;
 };
 
 std::ostream& operator<<(std::ostream& out, const Bureaucrat& obj);

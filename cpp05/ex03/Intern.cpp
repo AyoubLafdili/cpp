@@ -22,53 +22,56 @@ Intern& Intern::operator=(const Intern& cpy)
 Intern::~Intern()
 {}
 
-AForm* Intern::presidentialCreator(const std::string& target)
+AForm* Intern::presidentialFormCreation(const std::string& target) const
 {
 	try
 	{
 		return (new PresidentialPardonForm(target));
 	}
-	catch(std::exception& e)
+	catch (std::exception& e)
 	{
-		std::cout << "Allocation Failed!" << std::endl;
+		std::cout << RD << "Allocation Failed!" << END;
+		std::cout << std::endl;
 		return (NULL);
 	}
 }
 
-AForm* Intern::robotomyCreator(const std::string& target)
+AForm* Intern::robotomyFormCreation(const std::string& target) const
 {
 	try
 	{
 		return (new RobotomyRequestForm(target));
 	}
-	catch(std::exception& e)
+	catch (std::exception& e)
 	{
-		std::cout << "Allocation Failed!" << std::endl;
+		std::cout << RD << "Allocation Failed!" << END;
+		std::cout << std::endl;
 		return (NULL);
 	}
 }
 
-AForm* Intern::shrubberyCreator(const std::string& target)
+AForm* Intern::shrubberyFormCreation(const std::string& target) const
 {
 	try
 	{
 		return (new ShrubberyCreationForm(target));
 	}
-	catch(std::exception& e)
+	catch (std::exception& e)
 	{
-		std::cout << "Allocation Failed!" << std::endl;
+		std::cout << RD << "Allocation Failed!" << END;
+		std::cout << std::endl;
 		return (NULL);
 	}
 }
 
-AForm* Intern::makeForm(const std::string& name, const std::string& target)
+AForm* Intern::makeForm(const std::string& name, const std::string& target) const
 {
 	int idx = 0;
 	int size = 3;
-	KeyValue forms[] = {
-		{"presidential pardon", &Intern::presidentialCreator},
-		{"robotomy request", &Intern::robotomyCreator},
-		{"shrubbery creation", &Intern::shrubberyCreator},
+	Pair forms[] = {
+		{"presidential pardon", &Intern::presidentialFormCreation},
+		{"robotomy request", &Intern::robotomyFormCreation},
+		{"shrubbery creation", &Intern::shrubberyFormCreation},
 	};
 
 	while (idx < size)
@@ -79,10 +82,11 @@ AForm* Intern::makeForm(const std::string& name, const std::string& target)
 	}
 	if (idx == size)
 	{
-		std::cout << "Form " << name;
+		std::cout << "Form " << BL << name << END;
 		std::cout << " does not exist!" << std::endl;
 		return (NULL);
 	}
-	std::cout << "Intern creates " << name << std::endl;
+	std::cout << "Intern creates ";
+	std::cout << BL << name << END << std::endl;
 	return ((this->*forms[idx].maker)(target));
 }
