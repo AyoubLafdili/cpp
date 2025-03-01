@@ -14,6 +14,9 @@ int main()
 		RobotomyRequestForm		robotomyForm ("Thrasher");
 		PresidentialPardonForm	presidentialForm ("Careless");
 	
+		std::cout << BL << "> " << END << signer << std::endl;
+		std::cout << BL << "> " << END << executor << std::endl;
+		
 		std::cout << BL << "> " << END << ShrubberyForm << std::endl;
 		std::cout << BL << "> " << END << robotomyForm << std::endl;
 		std::cout << BL << "> " << END << presidentialForm << std::endl;

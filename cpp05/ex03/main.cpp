@@ -61,6 +61,9 @@ int main()
 		Bureaucrat				signer("ayoub", 25);
 		Bureaucrat				executor("ali", 5);
 
+		std::cout << BL << "> " << END << signer << std::endl;
+		std::cout << BL << "> " << END << executor << std::endl;
+
 		shrubberyFunc(trainer, signer, executor);
 		robotomyFunc(trainer, signer, executor);
 		presidentialFunc(trainer, signer, executor);
