@@ -21,23 +21,32 @@ enum e_type
 class ScalarConverter
 {
 	private:
-	
+
+	struct	s_type
+	{
+		char ctype;
+		int itype;
+		float ftype;
+		double dtype;
+	};
+
 	ScalarConverter();
+	void	impossible();
+	void	parseLiteral(const std::string& arg);
+	void	specialConversion(const std::string& arg);
+	void	intConversion(const std::string& arg, s_type& t);
+	void	charConversion(const std::string& arg, s_type& t);
+	void	floatConversion(const std::string& arg, s_type& t);
+	void	doubleConversion(const std::string& arg, s_type& t);
 
 	public:
 		static e_type literalType;
 		ScalarConverter(const ScalarConverter& cpy);
 		ScalarConverter& operator=(const ScalarConverter& rhs);
 		~ScalarConverter();
-	
+
 	static void convert(const std::string& literal);
 };
 
-void	isSpecial(const std::string& arg);
-void	charParse(const std::string& literal);
-void	intParse(const std::string& literal);
-void	floatParse(const std::string& literal);
-void	doubleParse(const std::string& literal);
-void	parseLiteral(const std::string& arg);
 
 #endif

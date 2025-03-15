@@ -1,4 +1,5 @@
-#include "ScalarConverter.hpp"
+# include "ScalarConverter.hpp"
+# include <sstream>
 
 e_type ScalarConverter::literalType = NO_TYPE;
 
@@ -8,119 +9,151 @@ ScalarConverter::ScalarConverter()
 
 ScalarConverter::ScalarConverter(const ScalarConverter& cpy)
 {
-	(void) cpy;
+	*this = cpy;
 }
 
 ScalarConverter& ScalarConverter::operator=(const ScalarConverter& rhs)
 {
-	return ((void) rhs, *this);
+	return (static_cast<void>(rhs), *this);
 }
 
 ScalarConverter::~ScalarConverter()
 {}
 
-void	charParse(const std::string& literal)
+void ScalarConverter::impossible()
 {
-	if (literal.size() != 1)
-		return ;
-	ScalarConverter::literalType = CHAR;
+	std::cout << "char: impossible\n";
+	std::cout << "int: impossible\n";
+	std::cout << "float: impossible\n";
+	std::cout << "double: impossible\n";
 }
 
-void	intParse(const std::string& literal)
+void ScalarConverter::charConversion(const std::string& arg, s_type& t)
 {
-	if (ScalarConverter::literalType != NO_TYPE)
-		return ;
-	for (int i = 0; literal[i]; i++)
+	t.ctype = arg.at(0);
+	t.itype = static_cast <int> (t.ctype);
+	t.ftype = static_cast <float> (t.ctype);
+	t.dtype = static_cast <float> (t.ctype);
+
+	if ((t.ctype >= 0 && t.ctype <= 31) || t.ctype == 127)
+		std::cout << "char: Non displayable\n";
+	else
+		std::cout << "char: " << t.ctype << "\n";
+	std::cout << "int: " << t.itype << "\n";
+	std::cout << "float: " << std::fixed << t.ftype << "f\n";
+	std::cout << "double: " << t.dtype << "\n";
+}
+
+void ScalarConverter::intConversion(const std::string& arg, s_type& t)
+{
+	std::stringstream s(arg);
+
+	if ((s >> t.itype).fail())
+		return (impossible());
+	if (t.itype > 127)
+		std::cout << "char: impossible\n";
+	else if (!isprint(t.itype))
+		std::cout << "char: Non displayable\n";
+	else
 	{
-		if (i == 0 && literal[i] == '-')
-			continue ;
-		if (!std::isdigit(literal[i]))
-			return ;
+		t.ctype = static_cast <char> (t.itype);
+		std::cout << "char: " << t.ctype << "\n";
 	}
-	ScalarConverter::literalType = INT;
+	t.ftype = static_cast <float> (t.itype);
+	t.dtype = static_cast <double> (t.itype);
+	std::cout << "int: " << t.itype << "\n";
+	std::cout << "float: " << std::fixed << t.ftype << "f\n";
+	std::cout << "double: " << t.dtype << "\n";
 }
 
-bool signCheck(const std::string& arg)
+void ScalarConverter::doubleConversion(const std::string& arg, s_type& t)
 {
-	size_t idx = arg.find('-');
-
-	if (idx == std::string::npos)
-		return (false);
-	if (!idx && arg.find('-', 1) == std::string::npos)
-		return (false);
-	return (true);
-}
-
-bool decPtChk(const std::string& arg)
-{
-	int dPoint = 0;
-
-	if (arg[0] == '.')
-		return (true);
-	for (int i = 0; arg[i]; i++)
+	t.dtype = strtod(arg.c_str(), NULL);
+	if (errno == ERANGE)
+		return (impossible());
+	if (t.dtype > 127)
+		std::cout << "char: impossible\n";
+	else if (!isprint(t.dtype))
+		std::cout << "char: Non displayable\n";
+	else
 	{
-		if (dPoint > 1 || (!arg[i + 1] && arg[i] == '.'))
-			return (true);
-		dPoint += (arg[i] == '.') ? 1 : 0;
+		t.ctype = static_cast <char>(t.dtype);
+		std::cout << "char: " << t.ctype << "\n";
 	}
-	return (false);
-}
-
-void	floatParse(const std::string& arg)
-{
-	if (ScalarConverter::literalType != NO_TYPE)
-		return ;
-	if (signCheck(arg) || decPtChk(arg) || arg[arg.size() - 1] != 'f')
-		return ;
-	for (int i = 0; arg[i]; i++)
+	if (t.dtype > INT_MAX || t.dtype < INT_MIN)
+		std::cout << "int: impossible\n";
+	else
 	{
-		if (arg[i] == '-' || arg[i] == '.')
-			continue ;
-		if (arg[i + 1] && !isdigit(arg[i]))
-			return ;
+		t.itype = static_cast<int>(t.dtype);
+		std::cout << "int: " << t.itype << "\n";
 	}
-	ScalarConverter::literalType = FLOAT;
-}
-
-void	doubleParse(const std::string& arg)
-{
-	if (ScalarConverter::literalType != NO_TYPE)
-		return ;
-	if (signCheck(arg) || decPtChk(arg))
-		return ;
-	for (int i = 0; arg[i]; i++)
+	if (t.dtype > __FLT_MAX__ || t.dtype < -__FLT_MAX__)
+		std::cout << "float: impossible\n";
+	else
 	{
-		if (arg[i] == '-' || arg[i] == '.')
-			continue ;
-		if (!std::isdigit(arg[i]))
-			return ;
+		t.ftype = static_cast <float>(t.dtype);
+		std::cout << "float: " << std::fixed << t.ftype << "f\n";	
 	}
-	ScalarConverter::literalType = DOUBLE;
+	std::cout << "double: " << std::fixed << t.dtype << "\n";
 }
 
-void isSpecial(const std::string& arg)
+void ScalarConverter::floatConversion(const std::string& arg, s_type& t)
 {
-	if (ScalarConverter::literalType != NO_TYPE)
-		return ;
-	if (arg != "-inf" && arg != "+inf" && arg != "nan"
-		&& arg != "-inff" && arg != "+inff" && arg != "nanf")
-		return ;
-	ScalarConverter::literalType = SPECIAL;
+	double tmp;
+	tmp = strtod(arg.c_str(), NULL);
+	if (tmp > __FLT_MAX__ || tmp < -__FLT_MAX__)
+		return (impossible());
+	t.ftype = static_cast <float> (tmp);
+	if (t.ftype > 127)
+		std::cout << "char: impossible\n";
+	else if (!isprint(t.ftype))
+		std::cout << "char: Non displayable\n";
+	else
+	{
+		t.ctype = static_cast <char>(t.ftype);
+		std::cout << "char: " << t.ctype << "\n";
+	}
+	if (tmp > INT_MAX || tmp < INT_MIN)
+		std::cout << "int: impossible\n";
+	else
+	{
+		t.itype = static_cast<int>(t.ftype);
+		std::cout << "int: " << t.itype << "\n";
+	}
+	std::cout << "float: " << std::fixed << t.ftype << "f\n";
+	t.dtype = static_cast <double>(t.ftype);
+	std::cout << "double: " << t.dtype << "\n";
 }
 
-void parseLiteral(const std::string& literal)
+void ScalarConverter::specialConversion(const std::string& arg)
 {
-	charParse(literal);
-	intParse(literal);
-	floatParse(literal);
-	doubleParse(literal);
-	isSpecial(literal);
-	if (ScalarConverter::literalType == NO_TYPE)
-		throw std::invalid_argument("Invalid Literal!");
-	std::cout << BL << "Yes Valid Arg\n" << END;
+	std::string cpy (arg);
+	std::cout << "char: impossible\n"; 
+	std::cout << "int: impossible\n";
+	if (cpy == "nanf" || cpy == "-inff" || cpy == "+inff")
+	{
+		std::cout << "float: " << cpy << "\n";
+		cpy.pop_back();
+	}
+	else
+		std::cout << "float: " << cpy << "f\n";
+	std::cout << "double: " << cpy << "\n";
 }
 
 void ScalarConverter::convert(const std::string& literal)
 {
-	parseLiteral(literal);
+	ScalarConverter obj;
+	s_type			types;
+
+	obj.parseLiteral(literal);
+	if (literalType == CHAR)
+		obj.charConversion(literal, types);
+	else if(literalType == INT)
+		obj.intConversion(literal, types);
+	else if (literalType == FLOAT)
+		obj.floatConversion(literal, types);
+	else if (literalType == DOUBLE)
+		obj.doubleConversion(literal, types);
+	else
+		obj.specialConversion(literal);
 }
