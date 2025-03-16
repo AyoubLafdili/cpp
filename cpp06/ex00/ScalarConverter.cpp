@@ -138,7 +138,7 @@ void ScalarConverter::specialConversion(const std::string& arg)
 	if (cpy == "nanf" || cpy == "-inff" || cpy == "+inff")
 	{
 		std::cout << "float: " << cpy << "\n";
-		cpy.pop_back();
+		cpy.erase(cpy.size() - 1);
 	}
 	else
 		std::cout << "float: " << cpy << "f\n";

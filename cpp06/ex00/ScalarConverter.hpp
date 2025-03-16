@@ -2,6 +2,9 @@
 # define SCALARCONVERTER_HPP
 
 # include <string>
+# include <climits>
+# include <cstdlib>
+# include <cerrno>
 # include <iostream>
 
 # define RD "\033[31m"

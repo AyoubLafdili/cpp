@@ -3,6 +3,8 @@
 
 # include <string>
 
+# define uintptr_t unsigned long
+
 struct Data;
 
 class Serializer
