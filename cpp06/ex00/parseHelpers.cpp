@@ -13,8 +13,8 @@ static bool signCheck(const std::string& arg)
 
 static bool decPtChk(const std::string& arg)
 {
-	int dPoint = 0;
-	size_t idx;
+	int	dPointCnt = 0;
+	int	idx;
 
 	if (arg[0] == '.')
 		return (true);
@@ -22,15 +22,15 @@ static bool decPtChk(const std::string& arg)
 	{
 		if (!arg[i + 1] && arg[i] == '.')
 			return (true);
-		dPoint += (arg[i] == '.') ? idx = i, 1 : 0;
+		dPointCnt += (arg[i] == '.') ? idx = i, 1 : 0;
 	}
-	if (dPoint != 1 || !isdigit(arg[idx - 1])
+	if (dPointCnt != 1 || !isdigit(arg[idx - 1])
 			|| !isdigit(arg[idx + 1]))
 		return (true);
 	return (false);
 }
 
-static void isSpecial(const std::string& arg)
+void isSpecial(const std::string& arg)
 {
 	if (ScalarConverter::literalType != NO_TYPE)
 		return ;
@@ -40,7 +40,7 @@ static void isSpecial(const std::string& arg)
 	ScalarConverter::literalType = SPECIAL;
 }
 
-static void	intParse(const std::string& literal)
+void	intParse(const std::string& literal)
 {
 	if (ScalarConverter::literalType != NO_TYPE)
 		return ;
@@ -54,14 +54,14 @@ static void	intParse(const std::string& literal)
 	ScalarConverter::literalType = INT;
 }
 
-static void	charParse(const std::string& literal)
+void	charParse(const std::string& literal)
 {
 	if (literal.size() != 1 || isdigit(literal.at(0)))
 		return ;
 	ScalarConverter::literalType = CHAR;
 }
 
-static void	floatParse(const std::string& arg)
+void	floatParse(const std::string& arg)
 {
 	if (ScalarConverter::literalType != NO_TYPE)
 		return ;
@@ -78,7 +78,7 @@ static void	floatParse(const std::string& arg)
 	ScalarConverter::literalType = FLOAT;
 }
 
-static void	doubleParse(const std::string& arg)
+void	doubleParse(const std::string& arg)
 {
 	if (ScalarConverter::literalType != NO_TYPE)
 		return ;
@@ -92,15 +92,4 @@ static void	doubleParse(const std::string& arg)
 			return ;
 	}
 	ScalarConverter::literalType = DOUBLE;
-}
-
-void ScalarConverter::parseLiteral(const std::string& literal)
-{
-	charParse(literal);
-	intParse(literal);
-	floatParse(literal);
-	doubleParse(literal);
-	isSpecial(literal);
-	if (ScalarConverter::literalType == NO_TYPE)
-		throw std::invalid_argument("Invalid Literal!");
 }

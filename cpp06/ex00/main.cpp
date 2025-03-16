@@ -1,11 +1,7 @@
 # include "ScalarConverter.hpp" 
-# include <sstream>
-# include <cstdlib>
-
 
 int main(int ac, char **av)
 {
-	// (void)ac, (void)av;
 	try
 	{
 		if (ac != 2 || !*av[1])

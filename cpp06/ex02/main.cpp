@@ -41,8 +41,10 @@ void identify(Base* p)
 		std::cout << BL << "A\n" << END;
 	else if (dynamic_cast <B*>(p) != NULL)
 		std::cout << BL << "B\n" << END;
-	else
+	else if (dynamic_cast <C*>(p) != NULL)
 		std::cout << BL << "C\n" << END;
+	else
+		std::cout << BL << "Undefined!!\n" << END;
 }
 
 void identify(Base& p)
@@ -64,7 +66,16 @@ void identify(Base& p)
 		}
 		catch (std::exception& e)
 		{
-			std::cout << BL << "C\n" << END;
+			try
+			{
+				C& cObj = dynamic_cast<C&> (p);
+				std::cout << BL << "C\n" << END;
+				static_cast <void> (cObj);
+			}
+			catch (std::exception& e)
+			{
+				std::cout << BL << "Undefined!\n" << END;
+			}
 		}
 	}
 }
@@ -86,6 +97,5 @@ int main()
 	identify(b);
 	std::cout << BL << " => Identifying by reference ...\n" << END;
 	identify(*b);
-	std::cout << BL << "DONE!\n" << END;
 	delete b;
 }

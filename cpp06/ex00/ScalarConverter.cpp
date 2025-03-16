@@ -6,7 +6,6 @@ e_type ScalarConverter::literalType = NO_TYPE;
 ScalarConverter::ScalarConverter()
 {}
 
-
 ScalarConverter::ScalarConverter(const ScalarConverter& cpy)
 {
 	*this = cpy;
@@ -26,6 +25,29 @@ void ScalarConverter::impossible()
 	std::cout << "int: impossible\n";
 	std::cout << "float: impossible\n";
 	std::cout << "double: impossible\n";
+}
+
+bool 	ScalarConverter::isValidChar(double mainType)
+{
+	if (mainType > 127)
+		return (std::cout << "char: impossible\n", false);
+	else if (!isprint(mainType))
+		return (std::cout << "char: Non displayable\n", false);
+	return (true);
+}
+
+bool ScalarConverter::isValidInt(double mainType)
+{
+	if (mainType > INT_MAX || mainType < INT_MIN)
+		return (std::cout << "int: impossible\n", false);
+	return (true);
+}
+
+bool ScalarConverter::isValidFloat(double mainType)
+{
+	if (mainType > __FLT_MAX__ || mainType < -__FLT_MAX__)
+		return  (std::cout << "float: impossible\n", false);
+	return (true);
 }
 
 void ScalarConverter::charConversion(const std::string& arg, s_type& t)
@@ -50,11 +72,7 @@ void ScalarConverter::intConversion(const std::string& arg, s_type& t)
 
 	if ((s >> t.itype).fail())
 		return (impossible());
-	if (t.itype > 127)
-		std::cout << "char: impossible\n";
-	else if (!isprint(t.itype))
-		std::cout << "char: Non displayable\n";
-	else
+	if (isValidChar(t.itype))
 	{
 		t.ctype = static_cast <char> (t.itype);
 		std::cout << "char: " << t.ctype << "\n";
@@ -69,27 +87,20 @@ void ScalarConverter::intConversion(const std::string& arg, s_type& t)
 void ScalarConverter::doubleConversion(const std::string& arg, s_type& t)
 {
 	t.dtype = strtod(arg.c_str(), NULL);
+	
 	if (errno == ERANGE)
 		return (impossible());
-	if (t.dtype > 127)
-		std::cout << "char: impossible\n";
-	else if (!isprint(t.dtype))
-		std::cout << "char: Non displayable\n";
-	else
+	if (isValidChar(t.dtype))
 	{
 		t.ctype = static_cast <char>(t.dtype);
 		std::cout << "char: " << t.ctype << "\n";
 	}
-	if (t.dtype > INT_MAX || t.dtype < INT_MIN)
-		std::cout << "int: impossible\n";
-	else
+	if (isValidInt(t.dtype))
 	{
 		t.itype = static_cast<int>(t.dtype);
 		std::cout << "int: " << t.itype << "\n";
 	}
-	if (t.dtype > __FLT_MAX__ || t.dtype < -__FLT_MAX__)
-		std::cout << "float: impossible\n";
-	else
+	if (isValidFloat(t.dtype))
 	{
 		t.ftype = static_cast <float>(t.dtype);
 		std::cout << "float: " << std::fixed << t.ftype << "f\n";	
@@ -99,23 +110,17 @@ void ScalarConverter::doubleConversion(const std::string& arg, s_type& t)
 
 void ScalarConverter::floatConversion(const std::string& arg, s_type& t)
 {
-	double tmp;
-	tmp = strtod(arg.c_str(), NULL);
-	if (tmp > __FLT_MAX__ || tmp < -__FLT_MAX__)
+	double tmp = strtod(arg.c_str(), NULL);
+
+	if (errno == ERANGE || !isValidFloat(tmp))
 		return (impossible());
 	t.ftype = static_cast <float> (tmp);
-	if (t.ftype > 127)
-		std::cout << "char: impossible\n";
-	else if (!isprint(t.ftype))
-		std::cout << "char: Non displayable\n";
-	else
+	if (isValidChar(t.ftype))
 	{
 		t.ctype = static_cast <char>(t.ftype);
 		std::cout << "char: " << t.ctype << "\n";
 	}
-	if (tmp > INT_MAX || tmp < INT_MIN)
-		std::cout << "int: impossible\n";
-	else
+	if (isValidInt(tmp))
 	{
 		t.itype = static_cast<int>(t.ftype);
 		std::cout << "int: " << t.itype << "\n";
@@ -140,20 +145,38 @@ void ScalarConverter::specialConversion(const std::string& arg)
 	std::cout << "double: " << cpy << "\n";
 }
 
+void ScalarConverter::parseLiteral(const std::string& literal)
+{
+	charParse(literal);
+	intParse(literal);
+	floatParse(literal);
+	doubleParse(literal);
+	isSpecial(literal);
+	if (ScalarConverter::literalType == NO_TYPE)
+		throw std::invalid_argument("Invalid Literal!");
+}
+
 void ScalarConverter::convert(const std::string& literal)
 {
 	ScalarConverter obj;
 	s_type			types;
 
 	obj.parseLiteral(literal);
-	if (literalType == CHAR)
-		obj.charConversion(literal, types);
-	else if(literalType == INT)
-		obj.intConversion(literal, types);
-	else if (literalType == FLOAT)
-		obj.floatConversion(literal, types);
-	else if (literalType == DOUBLE)
-		obj.doubleConversion(literal, types);
-	else
-		obj.specialConversion(literal);
+	switch (literalType)
+	{
+		case CHAR:
+			obj.charConversion(literal, types);
+			break ;
+		case INT:
+			obj.intConversion(literal, types);
+			break ;
+		case FLOAT:
+			obj.floatConversion(literal, types);
+			break ;
+		case DOUBLE:
+			obj.doubleConversion(literal, types);
+			break ;
+		default:
+			obj.specialConversion(literal);
+	}
 }
