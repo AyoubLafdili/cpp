@@ -13,7 +13,7 @@ void print(T& elem)
 int main()
 {
 	int iArr[] = {5, 10, 100, -1000};
-	std::string sArr[] = {"C++", "Fuature", "Templates"};
+	std::string sArr[] = {"C++", "Feature", "Templates"};
 	const std::string cSArr[] = {"const", "const-ness", "cv-qualifier"};
 
 	std::cout << BL << "=> Int Iter ...\n" << END;

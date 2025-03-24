@@ -7,14 +7,14 @@ template <typename T>
 class Array
 {
 	private:
-		T *arr;
+		T *array;
 		unsigned elementNb;
 
 	public:
 		Array();
 		Array(unsigned n);
-		Array(const Array<T>& cpy);
-		Array <T>& operator=(const Array<T>& rhs);
+		Array(const Array& cpy);
+		Array & operator=(const Array& rhs);
 		~Array();
 	
 	T& operator[](unsigned idx);
@@ -24,14 +24,14 @@ class Array
 
 template <typename T>
 Array<T>::Array()
-	:	arr(NULL),
+	:	array(NULL),
 		elementNb(0)
 {}
 
 template <typename T>
 Array<T>::Array(unsigned n)
 {
-	arr = new T[n]();
+	array = new T[n]();
 	elementNb = n;
 }
 
@@ -39,9 +39,9 @@ template <typename T>
 Array<T>::Array(const Array<T>& cpy)
 {
 	this->elementNb = cpy.size();
-	arr = new T[elementNb]();
+	array = new T[elementNb]();
 	for (int i = 0; i < (int)elementNb; i++)
-		arr[i] = cpy[i];
+		array[i] = cpy[i];
 }
 
 template <typename T>
@@ -49,11 +49,11 @@ Array<T>& Array<T>::operator=(const Array<T>& rhs)
 {
 	if (this != &rhs)
 	{
-		delete[] arr;
+		delete[] array;
 		this->elementNb = rhs.size();
-		arr = new T[elementNb]();
+		array = new T[elementNb]();
 		for (int i = 0; i < (int)elementNb; i++)
-			arr[i] = rhs[i];
+			array[i] = rhs[i];
 	}
 	return (*this);
 }
@@ -61,23 +61,23 @@ Array<T>& Array<T>::operator=(const Array<T>& rhs)
 template <typename T>
 Array<T>::~Array()
 {
-	delete[] arr;
+	delete[] array;
 }
 
 template <typename T>
 T& Array<T>::operator[](unsigned idx)
 {
-	if (idx > this->size() || idx == elementNb)
+	if (idx >= this->size())
 		throw std::exception();
-	return (arr[idx]);
+	return (array[idx]);
 }
 
 template <typename T>
 const T& Array<T>::operator[](unsigned idx) const
 {
-	if (idx > this->size() || idx == elementNb)
+	if (idx >= this->size())
 		throw std::exception();
-	return (arr[idx]);
+	return (array[idx]);
 }
 
 template <typename T>
