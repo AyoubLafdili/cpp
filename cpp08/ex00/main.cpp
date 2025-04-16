@@ -20,7 +20,7 @@ void showResult(bool status, const std::string &cType)
 	if (!status)
 	{
 		std::cout << cType << ": ";
-		std::cout << RD << TOFIND  << " doesn't Exist";
+		std::cout << RD << TOFIND  << " doesn't Exist\n";
 		return ;
 	}
 	std::cout << cType << ": ";

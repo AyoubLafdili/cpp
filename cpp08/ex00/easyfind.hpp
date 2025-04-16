@@ -2,7 +2,6 @@
 # define EASYFIND_HPP
 
 # include <algorithm>
-# include <exception>
 
 template <typename T>
 bool easyfind(const T& container, int toFind)

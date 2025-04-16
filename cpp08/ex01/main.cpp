@@ -28,6 +28,7 @@ int main()
 	{
 		std::cout << RD << e.what() << END;
 		std::cout << std::endl;
+		return (1);
 	}
-	return 0;
+	return (0);
 }

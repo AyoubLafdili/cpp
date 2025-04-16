@@ -4,7 +4,7 @@
 # include "printStackElements.hpp"
 
 
-typedef MutantStack<int>::iterator ITER;
+typedef MutantStack<int>::const_iterator ITER;
 
 void iterate(ITER begin, ITER end)
 {
@@ -45,4 +45,5 @@ int main()
 	std::cout << BL "Size: " END << ostack.size() << "\n";
 	
 	printStackElements(ostack);
+	return (0);
 }

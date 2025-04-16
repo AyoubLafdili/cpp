@@ -2,9 +2,9 @@
 # define SPAN_HPP
 
 # include <vector>
+# include <iostream>
 # include <stdexcept>
 # include <algorithm>
-# include <iostream>
 
 # define BL "\033[34m"
 # define END "\033[0m"
@@ -12,9 +12,9 @@
 class Span
 {
 	private:
-		std::vector <int>   holder;
-		int                 maxElements;
-		int					storedElements;
+		std::vector <int>   mContainer;
+		int                 mMaxElements;
+		int					mStoredElements;
 		typedef				const std::vector <int>::iterator ITER; 
 		
 	public:
@@ -26,11 +26,10 @@ class Span
 	
 	void	fillSpan(ITER& begin, ITER& end);
 	void	addNumber(int nb);
-	int		shortestSpan();
-	int		longestSpan();
-	void	printElements();
-	void	operator()(int nb);
+	int		shortestSpan() const;
+	int		longestSpan() const;
+	void	printElements() const;
+	void	operator()(int nb) const;
 };
-
 
 #endif

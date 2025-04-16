@@ -1,30 +1,30 @@
 # include "Span.hpp"
 
 Span::Span()
-	:	holder(),
-		maxElements(0),
-		storedElements(0)
+	:	mContainer(),
+		mMaxElements(0),
+		mStoredElements(0)
 {}
 
 Span::Span(unsigned elementNb)
-	:   holder(),
-		maxElements(elementNb),
-		storedElements(0)
+	:   mContainer(),
+		mMaxElements(elementNb),
+		mStoredElements(0)
 {}
 
 Span::Span(const Span& cpy)
-	: holder(cpy.holder),
-	maxElements(cpy.maxElements),
-	storedElements(cpy.storedElements)
+	: mContainer(cpy.mContainer),
+	mMaxElements(cpy.mMaxElements),
+	mStoredElements(cpy.mStoredElements)
 {}
 
 Span& Span::operator=(const Span& rhs)
 {
 	if (this != &rhs)
 	{
-		holder = rhs.holder;
-		maxElements = rhs.maxElements;
-		storedElements = rhs.storedElements;
+		mContainer = rhs.mContainer;
+		mMaxElements = rhs.mMaxElements;
+		mStoredElements = rhs.mStoredElements;
 	}
 	return (*this);
 }
@@ -34,36 +34,36 @@ Span::~Span()
 
 void	Span::addNumber(int nb)
 {
-	if (storedElements == maxElements)
+	if (mStoredElements >= mMaxElements)
 		throw std::out_of_range("AddNumber: Range limit exceeded!");
-	holder.push_back(nb);
-	storedElements++;
+	mContainer.push_back(nb);
+	mStoredElements++;
 }
 
-int     Span::longestSpan()
+int     Span::longestSpan() const
 {
 	int min, max;
 
-	if (storedElements <= 1)
+	if (mStoredElements <= 1)
 		throw std::length_error("No span can be found!");
-	max = *max_element(holder.begin(), holder.end());
-	min = *min_element(holder.begin(), holder.end());
+	max = *max_element(mContainer.begin(), mContainer.end());
+	min = *min_element(mContainer.begin(), mContainer.end());
 	return (max - min);
 }
 
-int     Span::shortestSpan()
+int     Span::shortestSpan() const
 {
 	int min, tmp;
-	std::vector <int>::iterator iter1, iter2;
+	std::vector <int>::const_iterator iter1, iter2;
 
-	if (storedElements <= 1)
+	if (mStoredElements <= 1)
 		throw std::length_error("No span can be found!");
-	iter1 = holder.begin();
-	min = *max_element(iter1, holder.end());
-	while (iter1 != holder.end())
+	iter1 = mContainer.begin();
+	min = *max_element(iter1, mContainer.end());
+	while (iter1 != mContainer.end())
 	{
 		iter2 = iter1 + 1;
-		while (iter2 != holder.end())
+		while (iter2 != mContainer.end())
 		{
 			tmp = abs(*iter1 - *iter2);
 			min = (tmp < min) ? tmp : min;
@@ -76,23 +76,23 @@ int     Span::shortestSpan()
 
 void Span::fillSpan(ITER& begin, ITER& end)
 {
-	int availbleRange = maxElements - storedElements;
+	int availbleRange = mMaxElements - mStoredElements;
 	int givenRange = end - begin;
 
 	if (!givenRange || givenRange > availbleRange)
 		throw std::range_error("FillSpan: range empty or too large.");
-	holder.insert(holder.begin() + storedElements, begin, end);
-	storedElements += givenRange;
+	mContainer.insert(mContainer.begin() + mStoredElements, begin, end);
+	mStoredElements += givenRange;
 }
 
-void Span::operator()(int nb)
+void Span::operator()(int nb) const
 {
 	std::cout << nb << " ";
 }
 
-void Span::printElements()
+void Span::printElements() const
 {
 	std::cout << BL "Span Element: [ " END;
-	for_each(holder.begin(), holder.end(), Span());
+	for_each(mContainer.begin(), mContainer.end(), Span());
 	std::cout << BL "]" END << std::endl;
 }
