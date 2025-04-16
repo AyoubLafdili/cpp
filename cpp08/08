@@ -1,0 +1,105 @@
+	CONTAINERS: is a holder object that store other object as its elements that is implemented as class templates in order to support
+		storing objects of different types, which is used to organize its element and provide a specific operation for
+		accessing, inserting and deleting those elements.
+*KEY POINT:
+	- in c++98 all of the STL containers are flexible in size which automatically grow and shrink  to accommodate more
+		or fewer element.
+	- everything on the STL is in the STD namespace.
+	- when adding new element or assign to an element containes use value semantic which means it store a copy of the element given rather than
+		the element itself (reference or pointers) whih also means it will call the appropirate constructor, assignment operator to
+		the new element given, this means when using user defined data type on some of STL container it must be copyable.
+	- when we need some element on the container the container return a reference to the stored element.
+	- STL containers rely on the programmer to use them correctly because they perform minimal error checking.
+	- All containers requiered a template argument for allocator which by default they use the default implementation of the standar library
+		that is used for allocating and deallocating memory as well as construction/destruction of the element speratly from the time of 
+		the allocation.
+	- when using containers with user-defined-data type it must have some valid operations such as default/copy constructor, assignment operator, destructor
+		and less than operator for associative containers.
+
+TYPES OF CONTAINERS:
+	* standard template library provide categorize containers with three categorize in c++98 which is 
+		sequence containers, associative containers, adaptors containers.
+	SEQUENCE CONTAINERS: implement data structures that can be accessed sequentially which means data structure that
+		maintain its order of its elements when it is inserted such as arrays, linked list.
+		++ vector: container that store its elements in contiguous memory which provide random access to its elements. its storage is handled automaticlly
+				which can be expanded or shriked as needed.
+			*key point: 
+				- (TIME COMPLEXITY) vectors has fast element insertion and deletion at the end of the vectors which is O(1) time and O(N) in anywhere else.
+				- (USAGE) vectors are needed when we need fast element access, and not planing to add or remove elements in the middle.
+					(whenever we need C-style array we can use vector instead)
+				- accessing the element using the subscript[] operator is outside of range is undefined (segfult error may happen).
+				- vectors can be used for static length or dynamic length.
+				- when a vector used the element are copied and destructed once the the destructor of the vector are called.
+				- copy constructor and copy assignment operator performed deep copy instead of shallow copy so the memory is independent.
+					for this reason we need to pass vectors with reference or const reference to avoid the copy overhead.
+				- comparasion are checked with two steps first is by number of the element, second is by the corespondent elements.
+					comparasion are done lexicographically which means element by element. this require the element should be comparable.
+				- good practice when using iterators to iterate a vector or any container generally, the moment of incrementing the iterator
+					to refer to the next element is by pre-increment instead of post-increment, the reason is to avoid the coping overhead
+					resualting from post-increment.
+				- calling begin or end on const container object we get const_iterator instead of just iterator so we cannot assing const_iterator
+					just iteratro object because it will drop the constness and the elements can be modified.
+				- when we do insertion or deletion we need to pay attention about iteratro invalidation, because the iterator will not be updated automatically
+					after the insertion or deletion the reason is the container may allocate new storage/ delete some storage and those iterator refering to
+					that memory will be invalid becuase they refer to a delete memory.
+				- for efficiency of the program and avoiding iteratro invalidation we need to manage its memory explicitly by its interface.
+		++ deque: is an abbreviation of double-ended queue which is same as vector that provide a fast element access and insertin/deletion at both ends.
+			*key point:
+				- (TIME COMPLEXITY) deque has fast element access and insertion/deletion at both ends but linear time for inserting or deleting on the middle
+					of the sequence.
+				- (USAGE) we can use deque when we need fast access and inserting at both ends.
+				- element are not stored contiguosly like vector, for this we cannot explicitly managing its memory niether reserve nor capacity are allowed.
+				- insertion and deletion at either end of a deque never invalidates iterators.
+		++ list: is an implementain of doubly linked list which suppport a fast insertion/deletion of the elements and slow element access, which we can travers the elements forward or backwards.
+			*key poit:
+				- list doesn't support  random access wich resault all the arithmetic operations are not supported as well as subscript operator.
+				- the only way to access list's elements is by iterators.
+				- list support bidirectional iteratos so we can traverst forward and backward by using the operators ++, --.
+				- adding or removing an element in list doesn't invalidate the iterator unless the refered element is deleted.
+				- list add some extera member functions that is marked as operation wich support the most used algorithms because some conditions are not met
+					on the generic form.
+	ASSOCIATIVE CONTAINERS: containres that is implemented to store sorted elements that is associated with keys for fast searching based
+		on keys instead of numeric index.
+		++ map: conatainer that store a pair of key-value in order that is specified with the COMPARE parameter where keys are unique.				
+			*key point:
+				- (COMPLEXITY) map have logarithmic time on insertion, deletion, loockup.
+				- (USAGE) we can use map wheneve we need to store element base on key in a certain order.
+				- map are implementd as red-black tree.
+				- sorting operation are based on the key not on the value.
+				- unlike sequence container map doesn't require the pos where we need to insert because it is defined internaly.
+				- insering an element using [] operator is less efficient than insert() because it always constructs a new value object. and also we cannot use it with const map object.
+				- trying to modify the value using iteratro will generate error because it would destroy the sorted order of the elements.
+				- we use [] for accessing an element only if we ensure that is exist otherwise use find (because it will insert new one if not alredy exist).
+		++ set: container that store a set of object as key without value where the key is also a value that support the eqaulity of performent on insertion/deletion/lockup.
+			*key point:
+				- (COMPLAXITY) is logarithmic time for all the operations (insertion, deletion, lockup).
+				- (USAGE) we can use set when we need to store element in sorted order and uniqueness.
+				- we cannot change the key because it may affect the order.
+	ADAPTORS CONTAINERS: containers that provide different interface of an existing containers (sequential containers)
+			which restrict and modify the interface to be compatible with the approprate data structure semantics,
+			like stack, queue.
+
+Iterators: is an object that provides a uniform way to access and traverse elements in different container which behave simillar to pointers.iteratores are classified into 5 categories.
+		input iterator, output iterator, forward iterator, bidirectional iterator, random access iterator, each of which has its supported operations.
+
+Pair class: is a template class that groupes two different values of different type.
+
+COMPARE: is a function object that determin the type of of comparasion, the default is less that is provided by the standard library and we can use different
+	functors to change the comparasion type.
+
+Allocator: is a class template that provide a simple interface for allocation/dealocation, which allows the construction made speratly with the allocation procces.
+ 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+c++98 sequence container: 
+	vector, list, deque.
+c++98 assosiative container:
+	all of them are availble on c++98.
+c++98 container adaptor: 
+	stack, queue, priority_queue.
+	
+	
+additional concept:
+	+ ALLOCATOR
+	+ COMPARE (less)
+	+ Red-black tree. X
+	+ typedef
