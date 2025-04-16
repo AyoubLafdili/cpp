@@ -2,20 +2,17 @@
 
 Span::Span()
 	:	mContainer(),
-		mMaxElements(0),
-		mStoredElements(0)
+		mMaxElements(0)
 {}
 
 Span::Span(unsigned elementNb)
 	:   mContainer(),
-		mMaxElements(elementNb),
-		mStoredElements(0)
+		mMaxElements(elementNb)
 {}
 
 Span::Span(const Span& cpy)
 	: mContainer(cpy.mContainer),
-	mMaxElements(cpy.mMaxElements),
-	mStoredElements(cpy.mStoredElements)
+	mMaxElements(cpy.mMaxElements)
 {}
 
 Span& Span::operator=(const Span& rhs)
@@ -24,7 +21,6 @@ Span& Span::operator=(const Span& rhs)
 	{
 		mContainer = rhs.mContainer;
 		mMaxElements = rhs.mMaxElements;
-		mStoredElements = rhs.mStoredElements;
 	}
 	return (*this);
 }
@@ -34,17 +30,16 @@ Span::~Span()
 
 void	Span::addNumber(int nb)
 {
-	if (mStoredElements >= mMaxElements)
+	if (mContainer.size() >= (size_t)mMaxElements)
 		throw std::out_of_range("AddNumber: Range limit exceeded!");
 	mContainer.push_back(nb);
-	mStoredElements++;
 }
 
 int     Span::longestSpan() const
 {
 	int min, max;
 
-	if (mStoredElements <= 1)
+	if (mContainer.size() <= 1)
 		throw std::length_error("No span can be found!");
 	max = *max_element(mContainer.begin(), mContainer.end());
 	min = *min_element(mContainer.begin(), mContainer.end());
@@ -56,7 +51,7 @@ int     Span::shortestSpan() const
 	int min, tmp;
 	std::vector <int>::const_iterator iter1, iter2;
 
-	if (mStoredElements <= 1)
+	if (mContainer.size() <= 1)
 		throw std::length_error("No span can be found!");
 	iter1 = mContainer.begin();
 	min = *max_element(iter1, mContainer.end());
@@ -76,13 +71,12 @@ int     Span::shortestSpan() const
 
 void Span::fillSpan(ITER& begin, ITER& end)
 {
-	int availbleRange = mMaxElements - mStoredElements;
+	int availbleRange = mMaxElements - mContainer.size();
 	int givenRange = end - begin;
 
 	if (!givenRange || givenRange > availbleRange)
 		throw std::range_error("FillSpan: range empty or too large.");
-	mContainer.insert(mContainer.begin() + mStoredElements, begin, end);
-	mStoredElements += givenRange;
+	mContainer.insert(mContainer.begin() + mContainer.size(), begin, end);
 }
 
 void Span::operator()(int nb) const

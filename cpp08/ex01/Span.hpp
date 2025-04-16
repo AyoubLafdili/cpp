@@ -14,7 +14,6 @@ class Span
 	private:
 		std::vector <int>   mContainer;
 		int                 mMaxElements;
-		int					mStoredElements;
 		typedef				const std::vector <int>::iterator ITER; 
 		
 	public:
