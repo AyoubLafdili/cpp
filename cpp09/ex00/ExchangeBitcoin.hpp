@@ -2,11 +2,13 @@
 # define EXCHANGEBITCOIN_HPP
 
 # include "DataBase.hpp"
+# include "ParseDb.hpp"
 
 class ExchangeBitcoin
 {
 	private:
 		DataBase mDb;
+		ParseDb  parser;
 
 	public:
 		ExchangeBitcoin();

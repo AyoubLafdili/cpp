@@ -57,6 +57,11 @@
   "C_Cpp_Runner.useLinkTimeOptimization": false,
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
   "files.associations": {
-    "iosfwd": "cpp"
+    "iosfwd": "cpp",
+    "istream": "cpp",
+    "iostream": "cpp",
+    "ios": "cpp",
+    "string": "cpp",
+    "utility": "cpp"
   }
 }

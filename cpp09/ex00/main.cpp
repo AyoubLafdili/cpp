@@ -10,8 +10,8 @@ int main(int ac, char **av)
 			throw std::runtime_error("Invalid nb of Args");
 		DataBase obj;
 		ParseDb parseobj;
-		ParseDb::CONTAINER usrDb;
-		parseobj.fillDb(*(++av), usrDb);
+		// ParseDb::CONTAINER usrDb;
+		parseobj.fillDb(*(++av));
 	}
 	catch (std::exception& e)
 	{
