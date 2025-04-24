@@ -62,6 +62,8 @@
     "iostream": "cpp",
     "ios": "cpp",
     "string": "cpp",
-    "utility": "cpp"
+    "utility": "cpp",
+    "fstream": "cpp",
+    "cstring": "cpp"
   }
 }

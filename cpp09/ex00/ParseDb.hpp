@@ -3,43 +3,45 @@
 
 # include <fstream>
 # include <string>
-# include <map>
+# include <cstring>
+# include <cstdlib>
 
 enum ERRTYPE
 {
 	NON,
-	BAD_INPUT, // bad input
-	TOO_LARGE, // Too large number
-	NOT_NUMBER, // value is not number
-	NOT_POSITIVE,// not a positive number
+	BAD_INPUT,
+	TOO_LARGE,
+	NOT_NUMBER,
+	NOT_HEADER,
+	NOT_POSITIVE,
 };
 
 class ParseDb
 {
 	private:
-		// CONTAINER	usrContainer;
-		std::string	date;
-		float		value;
-		ERRTYPE		lineState;
+		std::string	mdate;
+		float		mvalue;
+		bool		isHeadr;
+		ERRTYPE		mlineState;
 	
-		void		parseDate(const std::string& line);
-		void		parseValue(const std::string& line);
+		void		parseDate(const std::string& in);
+		void		parseValue(const std::string& in);
 		void		parseMonth(const std::string& in);
 		void		parseYear(const std::string& in);
 		void		parseDay(const std::string& in);
+		void		parseHeader(const std::string& head);
 
 	public:
-		// typedef	std::multimap <std::pair<std::string, ERRTYPE>, float> CONTAINER;
 
 		ParseDb();
 		ParseDb(const ParseDb& cpy);
 		ParseDb& operator=(const ParseDb& rhs);
 		~ParseDb();
-
-		// CONTAINER	fillDb(const std::string& filename);
-		void		parseLine(std::string& line);
-		std::string getDate();
-		float		getValue();
-
-		#endif
+	
+		std::string	getDate() const;
+		float		getValue() const;
+		ERRTYPE		getLineState() const;
+		ERRTYPE		parseLine(const std::string& line);
 };
+
+#endif

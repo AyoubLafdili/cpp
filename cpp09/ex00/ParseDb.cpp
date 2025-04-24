@@ -1,70 +1,49 @@
 # include "ParseDb.hpp"
-# include <iostream>
 
 ParseDb::ParseDb()
+	:	isHeadr(true),
+		mvalue(0),
+		mlineState(NON)
 {}
 
 ParseDb::ParseDb(const ParseDb& cpy)
+	:	mdate(cpy.mdate),
+		isHeadr(cpy.isHeadr),
+		mvalue(cpy.mvalue),
+		mlineState(cpy.mlineState)
 {}
 
 ParseDb& ParseDb::operator=(const ParseDb& rhs)
 {
-	(void) rhs;
+	if (this != &rhs)
+	{
+		mdate = rhs.mdate;
+		mvalue = rhs.mvalue;
+		isHeadr = rhs.isHeadr;
+		mlineState = rhs.mlineState;
+	}
 	return (*this);
 }
 
 ParseDb::~ParseDb()
 {}
 
-void ParseDb::parseValue(const std::string& line)
+void ParseDb::parseValue(const std::string& in)
 {
 	char *rest;
 	float value;
 
-	if (lineState != NON)
+	if (mlineState != NON)
 		return ;
-	value = strtod(line.c_str(), &rest);
+	value = strtod(in.c_str(), &rest);
 	if (strlen(rest))
-	{
-		// usrContainer.insert(make_pair(make_pair(line, NOT_NUMBER), 0));
-		lineState = NOT_NUMBER;
-	}
+		mlineState = NOT_NUMBER;
 	else if (value < 0)
-	{
-		// usrContainer.insert(make_pair(make_pair(line, NOT_POSITIVE), 0));
-		lineState = NOT_POSITIVE;
-	}
+		mlineState = NOT_POSITIVE;
 	else if (errno == ERANGE || value > 1000)
-	{
-		// usrContainer.insert(make_pair(make_pair(line, TOO_LARGE), 0));
-		lineState = TOO_LARGE;
-	}
+		mlineState = TOO_LARGE;
+	this->mvalue = (mlineState == NON) ? value : 0;
 }
-
-void ParseDb::parseDate(const std::string& line)
-{
-	if (line.at(4) != '-' || line.at(7) != '-' || line.find('.') != std::string::npos)
-	{
-		// usrContainer.insert(make_pair(make_pair(line, BAD_INPUT), 0));
-		return;
-	}
-	parseYear(line.substr(0, 4));
-	parseMonth(line.substr(5, 2));
-	parseDay(line.substr(8, 2));
-}
-
-void ParseDb::parseLine(std::string& line)
-{
-	if (line.empty() || line.size() < 14 || line.substr(10, 3) != " | ")
-	{
-		// usrContainer.insert(make_pair(make_pair(line, BAD_INPUT), 0));
-		lineState = BAD_INPUT;
-		return ;
-	}
-	parseDate(line.substr(0, 10));
-	parseValue(line.substr(13));
-}
-
 
 void ParseDb::parseYear(const std::string& in)
 {
@@ -73,42 +52,69 @@ void ParseDb::parseYear(const std::string& in)
 
 	year = strtod(in.c_str(), &rest);
 	if (year < 0 || strlen(rest))
-	{
-		// usrContainer.insert(make_pair(make_pair(in, BAD_INPUT), 0));
-		lineState = BAD_INPUT;
-	}
+		mlineState = BAD_INPUT;
 }
 
 void ParseDb::parseMonth(const std::string& in)
 {
 	int month;
 
-	if (lineState != NON)
+	if (mlineState != NON)
 		return ;
 	month = strtod(in.c_str(), NULL);
 	if (month <= 0 || month > 12)
-	{
-		// usrContainer.insert(make_pair(make_pair(in, BAD_INPUT), 0));
-		lineState = BAD_INPUT;
-	}
+		mlineState = BAD_INPUT;
 }
 
 void ParseDb::parseDay(const std::string& in)
 {
 	int day;
 
-	if (lineState != NON)
+	if (mlineState != NON)
 		return ;
 	day = strtod(in.c_str(), NULL);
 	if (day <= 0 || day > 31)
-	{
-		// usrContainer.insert(make_pair(make_pair(in, BAD_INPUT), 0));
-		lineState = BAD_INPUT;
-	}
+		mlineState = BAD_INPUT;
 }
 
-ParseDb::CONTAINER ParseDb::fillDb(const std::string& filename)
+void ParseDb::parseDate(const std::string& in)
 {
-	
-	return (CONTAINER());
+	if (in[4] != '-' || in[7] != '-' || in.find('.') < in.size())
+		return ((void)(mlineState = BAD_INPUT));
+	parseYear(in.substr(0, 4));
+	parseMonth(in.substr(5, 2));
+	parseDay(in.substr(8, 2));
+	this->mdate = (mlineState == NON) ? in : "";
+}
+
+ERRTYPE ParseDb::parseLine(const std::string& in)
+{
+	if (isHeadr)
+		return (parseHeader(in), isHeadr = false, mlineState);
+	if (in.size() < 14 || in.substr(10, 3) != " | ")
+		return (mlineState = BAD_INPUT);
+	mlineState = NON;
+	parseDate(in.substr(0, 10));
+	parseValue(in.substr(13));
+	return (mlineState);
+}
+
+void ParseDb::parseHeader(const std::string& head)
+{
+	mlineState = (head != "date | value") ? NOT_HEADER : NON;
+}
+
+std::string ParseDb::getDate() const
+{
+	return (this->mdate);
+}
+
+ERRTYPE ParseDb::getLineState() const
+{
+	return (this->mlineState);
+}
+
+float ParseDb::getValue() const
+{
+	return (this->mvalue);
 }

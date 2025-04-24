@@ -1,12 +1,12 @@
-NAME = ExchangeBitcoin
+NAME = btc
 
 CC = c++
 
 RM = rm -f
 
-FLAGS = -fsanitize=address# -Wextra -Werror -std=c++98
+FLAGS = -fsanitize=address -Wextra -Werror -std=c++98
 
-SRC = DataBase.cpp  ExchangeBitcoin.cpp  main.cpp  ParseDb.cpp
+SRC = main.cpp  DataBase.cpp  ExchangeBitcoin.cpp   ParseDb.cpp
 
 HDR = DataBase.hpp  ExchangeBitcoin.hpp  ParseDb.hpp
 
