@@ -23,6 +23,8 @@ Parser& Parser::operator=(const Parser& rhs)
 
 void Parser::inputScann(const std::string& in)
 {
+	if (in.empty())
+		throw std::runtime_error ("Empty input aren't allowed");
 	if (in.find_first_not_of("0123456789 +-/*") != std::string::npos)
 		throw std::runtime_error("Only [0-9 +-/*] allowed");
 }
@@ -32,7 +34,7 @@ bool Parser::isOperator(char ch)
 	return (ch == '+' || ch == '-' || ch == '/' || ch == '*');
 }
 
-void Parser::digitsAndOperatorCalc(const std::string& in)
+void Parser::totalTokans(const std::string& in)
 {
 	for (int i = 0; in[i]; i++)
 	{
@@ -54,11 +56,10 @@ void Parser::parseInput(const std::string& in)
 {
 	inputScann(in);
 	digitScann(in);
-	digitsAndOperatorCalc(in);
+	totalTokans(in);
 
 	if (in.size() > 1 && mOperators != mDigits - 1)
 		throw std::runtime_error("Missing operators Or digits");
-	
 }
 
 Parser::~Parser()

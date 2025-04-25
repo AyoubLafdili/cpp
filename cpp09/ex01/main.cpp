@@ -1,3 +1,4 @@
+#include <sstream>
 # include "RPN.hpp"
 # include <iostream>
 
@@ -11,7 +12,7 @@ int main(int ac, char** av)
 	{
 		if (ac != 2)
 			throw std::runtime_error("Invalid Args");
-		int result;
+		float result;
 		RPN calculator;
 		result = calculator.calculateRPN(*(++av));
 		std::cout << BL << result << END << std::endl;

@@ -7,11 +7,11 @@
 class RPN
 {
 	private:
-		std::stack <int>	mStack;
+		std::stack <float>	mStack;
 		Parser				mParser;
 
 		void	doOp(char ch);
-		int		toInt(const std::string& ch);
+		float	toFloat(const std::string& ch);
 
 	public:
 		RPN();
@@ -19,7 +19,7 @@ class RPN
 		RPN& operator= (const RPN& rhs);
 		~RPN();
 	
-	int calculateRPN(const std::string& in);
+	float calculateRPN(const std::string& in);
 };
 
 #endif

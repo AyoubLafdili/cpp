@@ -13,16 +13,16 @@ class Parser
 		
 		void	inputScann(const std::string& in);
 		void	digitScann(const std::string& in);
-		void	digitsAndOperatorCalc(const std::string& in);
+		void	totalTokans(const std::string& in);
 		
-		public:
+	public:
 		Parser();
 		Parser(const Parser& cpy);
 		Parser& operator=(const Parser& rhs);
 		~Parser();
 		
 	bool	isOperator(char ch);
-	void parseInput(const std::string& in);
+	void	parseInput(const std::string& in);
 };
 
 #endif

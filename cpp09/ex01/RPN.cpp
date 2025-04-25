@@ -28,6 +28,7 @@ void RPN::doOp(char ch)
 	rhs = mStack.top();
 	mStack.pop();
 	lhs = mStack.top();
+	mStack.pop();
 	switch (ch)
 	{
 		case '+':
@@ -37,7 +38,7 @@ void RPN::doOp(char ch)
 			mStack.push(lhs - rhs);
 			break ;
 		case '/':
-			mStack.push(lhs / rhs);
+			mStack.push(lhs / (float)rhs);
 			break ;
 		case '*':
 			mStack.push(lhs * rhs);
@@ -45,19 +46,18 @@ void RPN::doOp(char ch)
 	}
 }
 
-int RPN::toInt(const std::string& in)
+float RPN::toFloat(const std::string& in)
 {
-	return (atoi(in.c_str()));
+	return (strtod(in.c_str(), NULL));
 }
 
-int RPN::calculateRPN(const std::string& in)
+float RPN::calculateRPN(const std::string& in)
 {
-
 	mParser.parseInput(in);
 	for (int i = 0; in[i]; i++)
 	{
 		if (isdigit(in[i]))
-			mStack.push(toInt(in.substr(i, 1)));
+			mStack.push(toFloat(in.substr(i, 1)));
 		else if (mParser.isOperator(in[i]))
 			doOp(in[i]);
 	}
