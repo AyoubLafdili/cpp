@@ -41,10 +41,15 @@ bool DataBase::dateExist(const std::string& date) const
 
 const std::string& DataBase::getClosestDate(const std::string& date) const
 {
-	return ((mDatabase.lower_bound(date))->first);//!
+	return ((--mDatabase.lower_bound(date))->first);
 }
 
 float DataBase::getValue(const std::string& date) const
 {
 	return (mDatabase.find(date)->second);
+}
+
+std::string	DataBase::getFirst()
+{
+	return (mDatabase.begin()->first);
 }
