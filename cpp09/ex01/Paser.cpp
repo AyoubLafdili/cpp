@@ -1,5 +1,4 @@
 # include "Parser.hpp"
-# include <iostream>
 
 Parser::Parser()
 	:	mDigits(0),
@@ -21,45 +20,67 @@ Parser& Parser::operator=(const Parser& rhs)
 	return (*this);
 }
 
-void Parser::inputScann(const std::string& in)
+bool Parser::isOperator(const std::string& token)
 {
-	if (in.empty())
-		throw std::runtime_error ("Empty input aren't allowed");
-	if (in.find_first_not_of("0123456789 +-/*") != std::string::npos)
-		throw std::runtime_error("Only [0-9 +-/*] allowed");
+	size_t size = token.size();
+	return  (size == 1 && token.find_first_not_of("+-/*") > size);
 }
 
-bool Parser::isOperator(char ch)
+void Parser::validDigit(const std::string& token)
 {
-	return (ch == '+' || ch == '-' || ch == '/' || ch == '*');
+	int digit;
+	std::stringstream s(token);
+	
+	s >> digit;
+	if (s.fail() || digit >= 10)
+		throw std::invalid_argument("Operands must be < 10");
 }
 
-void Parser::totalTokans(const std::string& in)
+bool Parser::isDigits(const std::string& token)
 {
-	for (int i = 0; in[i]; i++)
+	return (token.find_first_not_of("0123456789") > token.size());
+}
+
+void Parser::parseToken(const std::string& token)
+{
+	if (isDigits(token))
 	{
-		if (isdigit(in[i]))
-			++mDigits;
-		if (isOperator(in[i]))
-			++mOperators;
+		validDigit(token);
+		++mDigits;
 	}
+	else if (isOperator(token))
+		++mOperators;
+	else
+		throw std::invalid_argument("Only [0-9 +-/*] allowed");
 }
 
-void Parser::digitScann(const std::string& in)
+void Parser::tokenize(const std::string &in, LIST& holder)
 {
-	for (int i = 0; in[i]; i++)
-		if (isdigit(in[i]) && isdigit(in[i + 1]))
-			throw std::runtime_error("Operands must be < 10");
+	std::string token;
+	std::stringstream sstream(in);
+	
+	do
+	{
+		getline(sstream, token, ' ');
+		if (token.empty())
+		continue ;
+		holder.push_back(token);
+	} while (!sstream.eof());
 }
 
-void Parser::parseInput(const std::string& in)
+void Parser::parseInput(const std::string& in, LIST& holder)
 {
-	inputScann(in);
-	digitScann(in);
-	totalTokans(in);
-
-	if (in.size() > 1 && mOperators != mDigits - 1)
-		throw std::runtime_error("Missing operators Or digits");
+	LIST::const_iterator iter;
+	
+	tokenize(in, holder);
+	iter = holder.begin();
+	while (iter != holder.end())
+	{
+		parseToken(*iter);
+		iter++;
+	}
+	if (mOperators != mDigits - 1)
+		throw std::invalid_argument("Missing operators Or digits");	
 }
 
 Parser::~Parser()

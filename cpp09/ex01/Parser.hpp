@@ -4,25 +4,31 @@
 # include <algorithm>
 # include <stdexcept>
 # include <string>
+# include <sstream>
+# include <list>
+
+typedef std::list <std::string> LIST;
 
 class Parser
 {
 	private:
 		int		mDigits;
 		int 	mOperators;
-		
-		void	inputScann(const std::string& in);
-		void	digitScann(const std::string& in);
-		void	totalTokans(const std::string& in);
-		
+	
+		void	parseToken(const std::string& token);
+		void	validDigit(const std::string& token);
+		void	tokenize(const std::string &in, LIST& holder);
+	
 	public:
+
 		Parser();
 		Parser(const Parser& cpy);
 		Parser& operator=(const Parser& rhs);
 		~Parser();
 		
-	bool	isOperator(char ch);
-	void	parseInput(const std::string& in);
+		bool	isDigits(const std::string& token);
+		bool	isOperator(const std::string& token);
+		void	parseInput(const std::string& in, LIST& holder);
 };
 
 #endif

@@ -11,15 +11,16 @@ class RPN
 		Parser				mParser;
 
 		void	doOp(char ch);
+		void 	setOperands(int& lhs, int& rhs);
 		float	toFloat(const std::string& ch);
 
 	public:
 		RPN();
 		RPN(const RPN& cpy);
-		RPN& operator= (const RPN& rhs);
+		RPN& operator=(const RPN& rhs);
 		~RPN();
-	
-	float calculateRPN(const std::string& in);
+
+	float calculateRpnExpr(const std::string& in);
 };
 
 #endif

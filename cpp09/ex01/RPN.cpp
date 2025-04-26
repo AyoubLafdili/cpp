@@ -1,5 +1,4 @@
 # include "RPN.hpp"
-# include <iostream>
 
 RPN::RPN()
 {}
@@ -19,16 +18,21 @@ RPN& RPN::operator=(const RPN& rhs)
 	return (*this);
 }
 
-void RPN::doOp(char ch)
+void RPN::setOperands(int& lhs, int& rhs)
 {
-	int rhs, lhs;
-
 	if (mStack.size() < 2)
 		throw std::runtime_error("Calculation Failed :(");
 	rhs = mStack.top();
 	mStack.pop();
 	lhs = mStack.top();
 	mStack.pop();
+}
+
+void RPN::doOp(char ch)
+{
+	int rhs, lhs;
+
+	setOperands(lhs, rhs);
 	switch (ch)
 	{
 		case '+':
@@ -38,6 +42,8 @@ void RPN::doOp(char ch)
 			mStack.push(lhs - rhs);
 			break ;
 		case '/':
+			if (!rhs)
+				throw std::runtime_error("Can't devide by 0");
 			mStack.push(lhs / (float)rhs);
 			break ;
 		case '*':
@@ -51,15 +57,20 @@ float RPN::toFloat(const std::string& in)
 	return (strtod(in.c_str(), NULL));
 }
 
-float RPN::calculateRPN(const std::string& in)
+float RPN::calculateRpnExpr(const std::string& in)
 {
-	mParser.parseInput(in);
-	for (int i = 0; in[i]; i++)
+	LIST tokens;
+	LIST::const_iterator iter;
+	
+	mParser.parseInput(in, tokens);
+	iter = tokens.begin();
+	while (iter != tokens.end())
 	{
-		if (isdigit(in[i]))
-			mStack.push(toFloat(in.substr(i, 1)));
-		else if (mParser.isOperator(in[i]))
-			doOp(in[i]);
+		if (mParser.isDigits(*iter))
+			mStack.push(toFloat(*iter));
+		else if (mParser.isOperator(*iter))
+			doOp(iter->at(0));
+		iter++;
 	}
 	return (mStack.top());
 }
