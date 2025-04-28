@@ -18,10 +18,10 @@ class DataBase
 		DataBase& operator=(const DataBase& rhs);
 		~DataBase();
 
+	std::string			getFirstDate();
+	float				getValue(const std::string& date) const;
 	bool				dateExist(const std::string& date) const;
 	const std::string&	getClosestDate(const std::string& date) const;
-	std::string			getFirst();
-	float				getValue(const std::string& date) const;
 };
 
 #endif

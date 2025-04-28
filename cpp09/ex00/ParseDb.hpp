@@ -24,18 +24,17 @@ class ParseDb
 		float				mvalue;
 		bool				isHeadr;
 		ERRTYPE				mlineState;
-		std::map <int, int> mMonthDays;
+		std::map <int, int>	mMonthDays;
 	
 		bool		checkLeapYear(int year);
 		void		parseDate(const std::string& in);
+		void		parseYear(const std::string& in);
 		void		parseValue(const std::string& in);
 		void		parseHeader(const std::string& head);
-		void		parseYear(const std::string& in);
+		void		parseDay(const std::string& in, int month);
 		void		parseMonth(const std::string& in, int& month);
-		void		parseDay(const std::string& in,int month);
 
 	public:
-
 		ParseDb();
 		ParseDb(const ParseDb& cpy);
 		ParseDb& operator=(const ParseDb& rhs);

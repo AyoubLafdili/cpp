@@ -47,7 +47,7 @@ void ExchangeBitcoin::displayRelativeError(ERRTYPE e, const std::string line)
 void ExchangeBitcoin::displayExchangeAmount()
 {
 	std::string inDate = parser.getDate();
-	if (inDate < mDb.getFirst())
+	if (inDate < mDb.getFirstDate())
 		return (displayRelativeError(BAD_INPUT, inDate));
 	std::cout << BL << inDate << " => " END;
 	std::cout << parser.getValue() << " = ";

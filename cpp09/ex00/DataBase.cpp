@@ -49,7 +49,7 @@ float DataBase::getValue(const std::string& date) const
 	return (mDatabase.find(date)->second);
 }
 
-std::string	DataBase::getFirst()
+std::string	DataBase::getFirstDate()
 {
 	return (mDatabase.begin()->first);
 }

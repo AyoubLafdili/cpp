@@ -16,9 +16,9 @@ class ExchangeBitcoin
 		DataBase mDb;
 		ParseDb  parser;
 
+		void 	displayExchangeAmount();
 		float	calculateAmount(const std::string& date, float value);
 		void 	displayRelativeError(ERRTYPE e, const std::string line);
-		void 	displayExchangeAmount();
 
 	public:
 		ExchangeBitcoin();

@@ -10,11 +10,11 @@ ParseDb::ParseDb()
 	for (int i = 1; i <= 12; i++)
 	{
 		if (i == 2)
-			mMonthDays.insert(std::make_pair(i, 28));
+			mMonthDays[i] = 28;
 		else if (maxDays[i - 1] == '1')
-			mMonthDays.insert(std::make_pair(i, 31));
+			mMonthDays[i] = 31;
 		else
-			mMonthDays.insert(std::make_pair(i, 30));
+			mMonthDays[i] = 30;
 	}
 }
 
@@ -61,13 +61,13 @@ void ParseDb::parseValue(const std::string& in)
 
 bool ParseDb::checkLeapYear(int year)
 {
-    if (year % 4 == 0)
-    {
-        if (year % 100 == 0 && year % 400 != 0)
-            return (false);
-        return (true);
-    }
-    return (false);
+	if (year % 4 == 0)
+	{
+		if (year % 100 == 0 && year % 400 != 0)
+			return (false);
+		return (true);
+	}
+	return (false);
 }
 
 void ParseDb::parseYear(const std::string& in)
