@@ -1,18 +1,16 @@
 # include "PmergeMe.hpp"
-# include <cstdlib>
-
 
 PmergeMe::PmergeMe()
 {}
 
 PmergeMe::PmergeMe(const PmergeMe& cpy)
-	: AsIndex(cpy.AsIndex)
+	: highIdxs(cpy.highIdxs)
 {}
 
 PmergeMe& PmergeMe::operator=(const PmergeMe& rhs)
 {
 	if (this != &rhs)
-		AsIndex = rhs.AsIndex;
+		highIdxs = rhs.highIdxs;
 	return (*this);
 }
 
@@ -36,67 +34,118 @@ int PmergeMe::binarySearch(IVECTOR& buf, int low, int high, int key)
 	return (low);
 }
 
-void PmergeMe::setBiggerIdx(const IVECTOR& biggers)
+void PmergeMe::setBiggerIdx(const IVECTOR& highers)
 {
-	for (int i = 0; i < (int)biggers.size(); ++i)
-		AsIndex[biggers[i]] = i;
+	int size = highers.size();
+
+	for (int i = 0; i < size; ++i)
+		highIdxs[highers[i]] = i;
 }
 
-void PmergeMe::bigAndsmallFiller(const IVECTOR &origin, IVECTOR& l1, std::vector <std::pair<int ,int > >& l2)
+void PmergeMe::swap(int& a, int& b)
 {
-	int i;
-	int n = origin.size();
+	int tmp;
 
-	for  (i = 0; i < n; i += 2)
+	tmp = a;
+	a = b;
+	b = tmp;
+}
+
+void	PmergeMe::pairwiseCompare(IVECTOR& highers, PAIRVECTOR& lowers)
+{
+	for (size_t i = 0; i < lowers.size(); ++i)
 	{
-		if (i + 2 > n)
-			break ;
-		if (origin[i] > origin[i + 1])
+		if (highers[i] < lowers[i].second)
 		{
-			l1.push_back(origin[i]);
+			lowers[i].first = lowers[i].second;
+			lowers[i].second = highers[i];
+			highers[i] = lowers[i].first;
+		}
+	}
+}
+
+void PmergeMe::makePairs(const IVECTOR &origin, IVECTOR& l1, PAIRVECTOR& l2)
+{
+	int size = origin.size();
+	
+	for  (int i = 0; i < size; i += 2)
+	{
+		l1.push_back(origin[i]);
+		if (i + 1 < size)
 			l2.push_back(std::make_pair(origin[i], origin[i + 1]));
-		}
-		else if (origin[i] < origin[i + 1])
-		{
-			l1.push_back(origin[i + 1]);
-			l2.push_back(std::make_pair(origin[i + 1], origin[i]));
-		}
 	}
-	if (n % 2)
-		l2.push_back(std::make_pair(origin[i], origin[i]));
 }
 
-
-
-
-void PmergeMe::insertSmallers(IVECTOR& sorted, std::vector <std::pair<int, int> >& smallers)
+int PmergeMe::getJacSeq(int n)
 {
-	int pos;
-	int size = sorted.size();
-	IVECTOR newSorted(sorted.size() + smallers.size());
+	if (n == 0)
+		return (0);
+	else if (n == 1)
+		return (1);
+	return (getJacSeq(n - 1) + (2 * getJacSeq(n - 2)));
+}
 
-	std::copy(sorted.begin(), sorted.end(), newSorted.begin());
-	for (int i = 0; i < (int)smallers.size(); ++i)
+void PmergeMe::generateJacSeq(IVECTOR& jacSeq, int size)
+{
+	int n = 2, jSeq = 0;
+
+	jacSeq.push_back(0);
+	while (jSeq < size)
 	{
-		pos = binarySearch(newSorted, 0, AsIndex[smallers[i].first], smallers[i].second);
-		AsIndex[smallers[i].second] = pos;
-		for (int j = size; j > pos; --j)
-		{
-			newSorted[j] = newSorted[j - 1];
-			AsIndex[newSorted[j]] = j;
-		}
-		size++;
-		newSorted[pos] = smallers[i].second;
+		jSeq = getJacSeq(n++);
+		jacSeq.push_back(jSeq);
 	}
-	sorted = newSorted;
+}
+
+PmergeMe::IVECTOR PmergeMe::creatBatch(int pSeq, int currSeq)
+{
+	IVECTOR batch;
+
+	if (currSeq > 0)
+		while (currSeq > pSeq)
+		{
+			batch.push_back(currSeq);
+			currSeq--;
+		}
+	else
+		batch.push_back(0);
+	return (batch);
+}
+
+void PmergeMe::insertBatch(IVECTOR& mChain, PAIRVECTOR& pChain, const IVECTOR& batch)
+{
+	size_t	pos, idx;
+
+	for (size_t i = 0; i < batch.size(); ++i)
+	{
+		idx = batch[i];
+		if (idx >= pChain.size())
+			continue ;
+		pos = binarySearch(mChain, 0, highIdxs[pChain[idx].first], pChain[idx].second);
+		mChain.insert(mChain.begin() + pos, pChain[idx].second);
+		highIdxs[pChain[idx].second] = pos;
+		for (size_t j = pos + 1; j < mChain.size(); j++)
+			highIdxs[mChain[j]]++;
+	}
+}
+void PmergeMe::insertSmallers(IVECTOR& mChain, PAIRVECTOR& pChain)
+{
+	IVECTOR	jacSeq;
+	int		pSeq = 0;
+
+	generateJacSeq(jacSeq, pChain.size());
+	for (size_t i = 0; i < jacSeq.size(); ++i)
+	{
+		insertBatch(mChain, pChain, creatBatch(pSeq, jacSeq[i]));
+		pSeq = jacSeq[i];
+	}
 }
 
 PmergeMe::IVECTOR PmergeMe::mergeInsertion(IVECTOR& NbSeq)
 {
 	static bool isFirst = true;
-	std::vector <std::pair<int, int> > smallers;
-	IVECTOR	sorted;
-	IVECTOR biggers;
+	IVECTOR highers;
+	PAIRVECTOR lowers;
 	
 	if (NbSeq.size() < 2)
 		return (NbSeq);
@@ -104,66 +153,18 @@ PmergeMe::IVECTOR PmergeMe::mergeInsertion(IVECTOR& NbSeq)
 	{
 		if (NbSeq[0] > NbSeq[1])
 		{
-			int tmp = NbSeq[0];
-			NbSeq[0] = NbSeq[1];
-			NbSeq[1] = tmp;
+			swap(NbSeq[0], NbSeq[1]);
+			highIdxs[NbSeq[0]] = 0;
+			highIdxs[NbSeq[1]] = 1;
 		}
 		return (NbSeq);
 	}
-	bigAndsmallFiller(NbSeq, biggers, smallers);
+	makePairs(NbSeq, highers, lowers);
+	pairwiseCompare(highers, lowers);
 	if (isFirst)
-		setBiggerIdx(biggers);
-	sorted = mergeInsertion(biggers);
-	insertSmallers(sorted, smallers);
+		setBiggerIdx(highers);
+	highers = mergeInsertion(highers);
+	insertSmallers(highers, lowers);
 	isFirst = false;
-	return (sorted);
+	return (highers);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	// std::cout << "[BIGGER IDX]: \n";
-	// print(AsIndex);
-	// std::cout << "Winners: \n";
-	// print(biggers);
-	// std::cout << "Losers: \n";
-	// print(smallers);

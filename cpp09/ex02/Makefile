@@ -3,11 +3,11 @@ CC = c++
 
 RM = rm -f
 
-FLAGS = -fsanitize=address -Wextra -Werror -std=c++98
+FLAGS = -fsanitize=address -Wall -Wextra -Werror -std=c++98
 
-SRC = main.cpp  utils.cpp	PmergeMe.cpp
+SRC = main.cpp  utils.cpp	PmergeMe.cpp	MultiMap.cpp
 
-HDR = PmergeMe.hpp
+HDR = PmergeMe.hpp MultiMap.hpp
 
 OBJ = $(SRC:%.cpp=%.o)
 
