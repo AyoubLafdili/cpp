@@ -1,11 +1,11 @@
 #ifndef PARSER_HPP
 # define PARSER_HPP
 
-# include <algorithm>
-# include <stdexcept>
+# include <list>
 # include <string>
 # include <sstream>
-# include <list>
+# include <algorithm>
+# include <stdexcept>
 
 typedef std::list <std::string> LIST;
 

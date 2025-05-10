@@ -5,9 +5,9 @@ RM = rm -f
 
 FLAGS = -fsanitize=address -Wall -Wextra -Werror -std=c++98
 
-SRC = main.cpp  utils.cpp	PmergeMe.cpp	MultiMap.cpp
+SRC = main.cpp PmergeMe.cpp MultiMap.cpp
 
-HDR = PmergeMe.hpp MultiMap.hpp
+HDR = PmergeMe.hpp MultiMap.hpp parseArgs.hpp
 
 OBJ = $(SRC:%.cpp=%.o)
 
