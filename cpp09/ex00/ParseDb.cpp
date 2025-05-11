@@ -1,9 +1,9 @@
 # include "ParseDb.hpp"
 
 ParseDb::ParseDb()
-	:	isHeadr(true),
-		mvalue(0),
-		mlineState(NON)
+	:	mValue(0),
+		mIsHeader(true),
+		mLineState(NON)
 {
 	std::string maxDays("101010110101");
 
@@ -19,10 +19,10 @@ ParseDb::ParseDb()
 }
 
 ParseDb::ParseDb(const ParseDb& cpy)
-	:	mdate(cpy.mdate),
-		isHeadr(cpy.isHeadr),
-		mvalue(cpy.mvalue),
-		mlineState(cpy.mlineState),
+	:	mDate(cpy.mDate),
+		mValue(cpy.mValue),
+		mIsHeader(cpy.mIsHeader),
+		mLineState(cpy.mLineState),
 		mMonthDays(cpy.mMonthDays)
 {}
 
@@ -30,10 +30,10 @@ ParseDb& ParseDb::operator=(const ParseDb& rhs)
 {
 	if (this != &rhs)
 	{
-		mdate = rhs.mdate;
-		mvalue = rhs.mvalue;
-		isHeadr = rhs.isHeadr;
-		mlineState = rhs.mlineState;
+		mDate = rhs.mDate;
+		mValue = rhs.mValue;
+		mIsHeader = rhs.mIsHeader;
+		mLineState = rhs.mLineState;
 		mMonthDays = rhs.mMonthDays;
 	}
 	return (*this);
@@ -47,16 +47,16 @@ void ParseDb::parseValue(const std::string& in)
 	char	*rest;
 	float	value;
 
-	if (mlineState != NON)
+	if (mLineState != NON)
 		return ;
 	value = strtod(in.c_str(), &rest);
 	if (strlen(rest))
-		mlineState = NOT_NUMBER;
+		mLineState = NOT_NUMBER;
 	else if (value < 0)
-		mlineState = NOT_POSITIVE;
+		mLineState = NOT_POSITIVE;
 	else if (errno == ERANGE || value > 1000)
-		mlineState = TOO_LARGE;
-	this->mvalue = (mlineState == NON) ? value : 0;
+		mLineState = TOO_LARGE;
+	this->mValue = (mLineState == NON) ? value : 0;
 }
 
 bool ParseDb::checkLeapYear(int year)
@@ -77,28 +77,28 @@ void ParseDb::parseYear(const std::string& in)
 
 	year = strtod(in.c_str(), &rest);
 	if (year < 0 || strlen(rest))
-		mlineState = BAD_INPUT;
+		mLineState = BAD_INPUT;
 	mMonthDays[2] = (checkLeapYear(year)) ? 29 : 28;
 }
 
 void ParseDb::parseMonth(const std::string& in, int& month)
 {
-	if (mlineState != NON)
+	if (mLineState != NON)
 		return ;
 	month = strtod(in.c_str(), NULL);
 	if (month <= 0 || month > 12)
-		mlineState = BAD_INPUT;
+		mLineState = BAD_INPUT;
 }
 
 void ParseDb::parseDay(const std::string& in, int m)
 {
 	int	day;
 
-	if (mlineState != NON)
+	if (mLineState != NON)
 		return ;
 	day = strtod(in.c_str(), NULL);
 	if (day <= 0 || day > mMonthDays[m])
-		mlineState = BAD_INPUT;
+		mLineState = BAD_INPUT;
 }
 
 void ParseDb::parseDate(const std::string& in)
@@ -106,41 +106,41 @@ void ParseDb::parseDate(const std::string& in)
 	int	month;
 
 	if (in[4] != '-' || in[7] != '-' || in.find('.') < in.size())
-		return ((void)(mlineState = BAD_INPUT));
+		return ((void)(mLineState = BAD_INPUT));
 	parseYear(in.substr(0, 4));
 	parseMonth(in.substr(5, 2), month);
 	parseDay(in.substr(8, 2), month);
-	this->mdate = (mlineState == NON) ? in : "";
+	this->mDate = (mLineState == NON) ? in : "";
 }
 
 ERRTYPE ParseDb::parseLine(const std::string& in)
 {
-	if (isHeadr)
-		return (parseHeader(in), isHeadr = false, mlineState);
+	if (mIsHeader)
+		return (parseHeader(in), mIsHeader = false, mLineState);
 	if (in.size() < 14 || in.substr(10, 3) != " | ")
-		return (mlineState = BAD_INPUT);
-	mlineState = NON;
+		return (mLineState = BAD_INPUT);
+	mLineState = NON;
 	parseDate(in.substr(0, 10));
 	parseValue(in.substr(13));
-	return (mlineState);
+	return (mLineState);
 }
 
 void ParseDb::parseHeader(const std::string& head)
 {
-	mlineState = (head != "date | value") ? NOT_HEADER : NON;
+	mLineState = (head != "date | value") ? NOT_HEADER : NON;
 }
 
 std::string ParseDb::getDate() const
 {
-	return (this->mdate);
+	return (this->mDate);
 }
 
 ERRTYPE ParseDb::getLineState() const
 {
-	return (this->mlineState);
+	return (this->mLineState);
 }
 
 float ParseDb::getValue() const
 {
-	return (this->mvalue);
+	return (this->mValue);
 }

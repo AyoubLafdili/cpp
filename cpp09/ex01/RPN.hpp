@@ -10,9 +10,9 @@ class RPN
 		std::stack <float>	mStack;
 		Parser				mParser;
 
-		void	doOp(char ch);
+		void	doOp(char op);
 		void 	setOperands(int& lhs, int& rhs);
-		float	toFloat(const std::string& ch);
+		float	toFloat(const std::string& digit);
 
 	public:
 		RPN();

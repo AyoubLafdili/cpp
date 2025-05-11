@@ -20,6 +20,9 @@ Parser& Parser::operator=(const Parser& rhs)
 	return (*this);
 }
 
+Parser::~Parser()
+{}
+
 bool Parser::isOperator(const std::string& token)
 {
 	size_t size = token.size();
@@ -54,7 +57,7 @@ void Parser::parseToken(const std::string& token)
 		throw std::invalid_argument("Only [0-9 +-/*] allowed");
 }
 
-void Parser::tokenize(const std::string &in, LIST& holder)
+void Parser::tokenize(const std::string &in, LIST& tokens)
 {
 	std::string token;
 	std::stringstream sstream(in);
@@ -63,18 +66,18 @@ void Parser::tokenize(const std::string &in, LIST& holder)
 	{
 		getline(sstream, token, ' ');
 		if (token.empty())
-		continue ;
-		holder.push_back(token);
+			continue ;
+		tokens.push_back(token);
 	} while (!sstream.eof());
 }
 
-void Parser::parseInput(const std::string& in, LIST& holder)
+void Parser::parseInput(const std::string& in, LIST& tokens)
 {
 	LIST::const_iterator iter;
 	
-	tokenize(in, holder);
-	iter = holder.begin();
-	while (iter != holder.end())
+	tokenize(in, tokens);
+	iter = tokens.begin();
+	while (iter != tokens.end())
 	{
 		parseToken(*iter);
 		iter++;
@@ -82,6 +85,3 @@ void Parser::parseInput(const std::string& in, LIST& holder)
 	if (mOperators != mDigits - 1)
 		throw std::invalid_argument("Missing operators Or digits");	
 }
-
-Parser::~Parser()
-{}

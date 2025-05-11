@@ -1,10 +1,10 @@
 #ifndef EXCHANGEBITCOIN_HPP
 # define EXCHANGEBITCOIN_HPP
 
-# include "DataBase.hpp"
-# include "ParseDb.hpp"
-# include <iostream>
 # include <iomanip>
+# include <iostream>
+# include "ParseDb.hpp"
+# include "DataBase.hpp"
 
 # define BL "\033[34m"
 # define RD "\033[31m"
@@ -14,7 +14,7 @@ class ExchangeBitcoin
 {
 	private:
 		DataBase mDb;
-		ParseDb  parser;
+		ParseDb  mParser;
 
 		void 	displayExchangeAmount();
 		float	calculateAmount(const std::string& date, float value);

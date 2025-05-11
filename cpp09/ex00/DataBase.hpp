@@ -5,7 +5,7 @@
 # include <string>
 # include <fstream>
 # include <cstdlib>
-# include <exception>
+# include <stdexcept>
 
 class DataBase
 {
@@ -18,7 +18,7 @@ class DataBase
 		DataBase& operator=(const DataBase& rhs);
 		~DataBase();
 
-	std::string			getFirstDate();
+	std::string			getFirstDate() const;
 	float				getValue(const std::string& date) const;
 	bool				dateExist(const std::string& date) const;
 	const std::string&	getClosestDate(const std::string& date) const;

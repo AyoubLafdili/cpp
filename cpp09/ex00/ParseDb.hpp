@@ -3,9 +3,9 @@
 
 # include <map>
 # include <string>
-# include <fstream>
 # include <cstring>
 # include <cstdlib>
+# include <fstream>
 
 enum ERRTYPE
 {
@@ -20,10 +20,10 @@ enum ERRTYPE
 class ParseDb
 {
 	private:
-		std::string			mdate;
-		float				mvalue;
-		bool				isHeadr;
-		ERRTYPE				mlineState;
+		std::string			mDate;
+		float				mValue;
+		bool				mIsHeader;
+		ERRTYPE				mLineState;
 		std::map <int, int>	mMonthDays;
 	
 		bool		checkLeapYear(int year);

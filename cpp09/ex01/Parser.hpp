@@ -17,10 +17,9 @@ class Parser
 	
 		void	parseToken(const std::string& token);
 		void	validDigit(const std::string& token);
-		void	tokenize(const std::string &in, LIST& holder);
+		void	tokenize(const std::string &in, LIST& tokens);
 	
 	public:
-
 		Parser();
 		Parser(const Parser& cpy);
 		Parser& operator=(const Parser& rhs);
@@ -28,7 +27,7 @@ class Parser
 		
 		bool	isDigits(const std::string& token);
 		bool	isOperator(const std::string& token);
-		void	parseInput(const std::string& in, LIST& holder);
+		void	parseInput(const std::string& in, LIST& tokens);
 };
 
 #endif

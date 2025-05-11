@@ -5,7 +5,7 @@ ExchangeBitcoin::ExchangeBitcoin()
 
 ExchangeBitcoin::ExchangeBitcoin(const ExchangeBitcoin& cpy)
 	:	mDb(cpy.mDb),
-		parser(cpy.parser)
+		mParser(cpy.mParser)
 {}
 
 ExchangeBitcoin& ExchangeBitcoin::operator=(const ExchangeBitcoin& rhs)
@@ -13,7 +13,7 @@ ExchangeBitcoin& ExchangeBitcoin::operator=(const ExchangeBitcoin& rhs)
 	if (this != &rhs)
 	{
 		mDb = rhs.mDb;
-		parser = rhs.parser;
+		mParser = rhs.mParser;
 	}
 	return (*this);
 }
@@ -39,20 +39,11 @@ void ExchangeBitcoin::displayRelativeError(ERRTYPE e, const std::string line)
 			break ;
 		case NOT_HEADER:
 			std::cout << RD "Error: Missing or invalid header.";
-			break;
+			break ;
+		case NON:
+			break ;
 	}
 	std::cout << END << std::endl;
-}
-	
-void ExchangeBitcoin::displayExchangeAmount()
-{
-	std::string inDate = parser.getDate();
-	if (inDate < mDb.getFirstDate())
-		return (displayRelativeError(BAD_INPUT, inDate));
-	std::cout << BL << inDate << " => " END;
-	std::cout << parser.getValue() << " = ";
-	std::cout << calculateAmount(inDate, parser.getValue());
-	std::cout << std::endl;
 }
 
 float ExchangeBitcoin::calculateAmount(const std::string& date, float value)
@@ -60,6 +51,17 @@ float ExchangeBitcoin::calculateAmount(const std::string& date, float value)
 	if (mDb.dateExist(date))
 		return (mDb.getValue(date) * value);
 	return (mDb.getValue(mDb.getClosestDate(date)) * value);
+}
+
+void ExchangeBitcoin::displayExchangeAmount()
+{
+	std::string inDate = mParser.getDate();
+	if (inDate < mDb.getFirstDate())
+		return (displayRelativeError(BAD_INPUT, inDate));
+	std::cout << BL << inDate << " => " END;
+	std::cout << mParser.getValue() << " = ";
+	std::cout << calculateAmount(inDate, mParser.getValue());
+	std::cout << std::endl;
 }
 
 void ExchangeBitcoin::makeExchange(const std::string& filename)
@@ -71,14 +73,15 @@ void ExchangeBitcoin::makeExchange(const std::string& filename)
 	if (usrDbFile.fail())
 		throw std::runtime_error("couldn't open the given file");
 	getline(usrDbFile, line);
-	if (parser.parseLine(line) != NON)
-		displayRelativeError(parser.getLineState(), line);
+	if (mParser.parseLine(line) != NON)
+		displayRelativeError(mParser.getLineState(), line);
 	while (!usrDbFile.eof())
 	{
 		getline(usrDbFile, line);
-		if (parser.parseLine(line) != NON)
-			displayRelativeError(parser.getLineState(), line);
+		if (mParser.parseLine(line) != NON)
+			displayRelativeError(mParser.getLineState(), line);
 		else
 			displayExchangeAmount();
 	}
+	usrDbFile.close();
 }

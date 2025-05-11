@@ -1,9 +1,10 @@
 NAME = PmergeMe
+
 CC = c++
 
 RM = rm -f
 
-FLAGS = -fsanitize=address -Wall -Wextra -Werror -std=c++98
+FLAGS = -Wall -Wextra -Werror -std=c++98
 
 SRC = main.cpp PmergeMe.cpp MultiMap.cpp
 

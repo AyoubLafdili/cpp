@@ -4,13 +4,13 @@ PmergeMe::PmergeMe()
 {}
 
 PmergeMe::PmergeMe(const PmergeMe& cpy)
-	: pairIdxs(cpy.pairIdxs)
+	:	mPairIdxs(cpy.mPairIdxs)
 {}
 
 PmergeMe& PmergeMe::operator=(const PmergeMe& rhs)
 {
 	if (this != &rhs)
-		pairIdxs = rhs.pairIdxs;
+		mPairIdxs = rhs.mPairIdxs;
 	return (*this);
 }
 
@@ -39,7 +39,7 @@ void PmergeMe::setPairIdx(const IVECTOR& highers)
 	int size = highers.size();
 	
 	for (int i = 0; i < size; ++i)
-		pairIdxs[highers[i]] = i;
+		mPairIdxs[highers[i]] = i;
 }
 
 void	PmergeMe::pairwiseCompare(IVECTOR& highers, PAIRVECTOR& lowers)
@@ -70,9 +70,9 @@ void PmergeMe::makePairs(const IVECTOR &origin, IVECTOR& l1, PAIRVECTOR& l2)
 int PmergeMe::getJacSeq(int n)
 {
 	if (n == 0)
-	return (0);
+		return (0);
 	else if (n == 1)
-	return (1);
+		return (1);
 	return (getJacSeq(n - 1) + (2 * getJacSeq(n - 2)));
 }
 
@@ -113,11 +113,11 @@ void PmergeMe::insertBatch(IVECTOR& mChain, const PAIRVECTOR& pChain, const IVEC
 		idx = batch[i];
 		if (idx >= pChain.size())
 			continue ;
-		pos = binarySearch(mChain, 0, pairIdxs[pChain[idx].first], pChain[idx].second);
+		pos = binarySearch(mChain, 0, mPairIdxs[pChain[idx].first], pChain[idx].second);
 		mChain.insert(mChain.begin() + pos, pChain[idx].second);
-		pairIdxs[pChain[idx].second] = pos;
+		mPairIdxs[pChain[idx].second] = pos;
 		for (size_t j = pos + 1; j < mChain.size(); j++)
-			pairIdxs[mChain[j]]++;
+			mPairIdxs[mChain[j]]++;
 	}
 }
 
@@ -149,8 +149,8 @@ PmergeMe::IVECTOR PmergeMe::mergeInsertion(IVECTOR& NbSeq)
 		if (NbSeq[0] > NbSeq[1])
 		{
 			std::swap(NbSeq[0], NbSeq[1]);
-			pairIdxs[NbSeq[0]] = 0;
-			pairIdxs[NbSeq[1]] = 1;
+			mPairIdxs[NbSeq[0]] = 0;
+			mPairIdxs[NbSeq[1]] = 1;
 		}
 		return (NbSeq);
 	}
@@ -174,9 +174,9 @@ int PmergeMe::binarySearch(const IDEQUE& buf, int low, int high, int key)
 	{
 		mid = (low + high) / 2;
 		if (buf[mid] == key)
-		return (mid);
+			return (mid);
 		else if (buf[mid] < key)
-		low = mid + 1;
+			low = mid + 1;
 		else
 			high = mid - 1;
 		}
@@ -188,7 +188,7 @@ void PmergeMe::setPairIdx(const IDEQUE& highers)
 	int size = highers.size();
 	
 	for (int i = 0; i < size; ++i)
-		pairIdxs[highers[i]] = i;
+		mPairIdxs[highers[i]] = i;
 }
 
 void	PmergeMe::pairwiseCompare(IDEQUE& highers, PAIRDEQUE& lowers)
@@ -252,11 +252,11 @@ void PmergeMe::insertBatch(IDEQUE& mChain, const PAIRDEQUE& pChain, const IDEQUE
 		idx = batch[i];
 		if (idx >= pChain.size())
 			continue ;
-		pos = binarySearch(mChain, 0, pairIdxs[pChain[idx].first], pChain[idx].second);
+		pos = binarySearch(mChain, 0, mPairIdxs[pChain[idx].first], pChain[idx].second);
 		mChain.insert(mChain.begin() + pos, pChain[idx].second);
-		pairIdxs[pChain[idx].second] = pos;
+		mPairIdxs[pChain[idx].second] = pos;
 		for (size_t j = pos + 1; j < mChain.size(); j++)
-			pairIdxs[mChain[j]]++;
+			mPairIdxs[mChain[j]]++;
 	}
 }
 
@@ -288,8 +288,8 @@ PmergeMe::IDEQUE PmergeMe::mergeInsertion(IDEQUE& NbSeq)
 		if (NbSeq[0] > NbSeq[1])
 		{
 			std::swap(NbSeq[0], NbSeq[1]);
-			pairIdxs[NbSeq[0]] = 0;
-			pairIdxs[NbSeq[1]] = 1;
+			mPairIdxs[NbSeq[0]] = 0;
+			mPairIdxs[NbSeq[1]] = 1;
 		}
 		return (NbSeq);
 	}

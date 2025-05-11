@@ -10,7 +10,7 @@
 class PmergeMe
 {
 	private:
-		MultiMap pairIdxs;
+		MultiMap mPairIdxs;
 
 		typedef std::deque<int> IDEQUE;
 		typedef std::vector<int> IVECTOR;

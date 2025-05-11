@@ -8,6 +8,9 @@ RPN::RPN(const RPN& cpy)
 		mParser(cpy.mParser)
 {}
 
+RPN::~RPN()
+{}
+
 RPN& RPN::operator=(const RPN& rhs)
 {
 	if (this != &rhs)
@@ -28,12 +31,12 @@ void RPN::setOperands(int& lhs, int& rhs)
 	mStack.pop();
 }
 
-void RPN::doOp(char ch)
+void RPN::doOp(char op)
 {
 	int rhs, lhs;
 
 	setOperands(lhs, rhs);
-	switch (ch)
+	switch (op)
 	{
 		case '+':
 			mStack.push(lhs + rhs);
@@ -52,9 +55,9 @@ void RPN::doOp(char ch)
 	}
 }
 
-float RPN::toFloat(const std::string& in)
+float RPN::toFloat(const std::string& digit)
 {
-	return (strtod(in.c_str(), NULL));
+	return (strtod(digit.c_str(), NULL));
 }
 
 float RPN::calculateRpnExpr(const std::string& in)
@@ -74,6 +77,3 @@ float RPN::calculateRpnExpr(const std::string& in)
 	}
 	return (mStack.top());
 }
-
-RPN::~RPN()
-{}

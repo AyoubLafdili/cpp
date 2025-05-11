@@ -4,9 +4,9 @@ CC = c++
 
 RM = rm -f
 
-FLAGS = -fsanitize=address -Wextra -Werror -std=c++98
+FLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRC = main.cpp  Paser.cpp  RPN.cpp
+SRC = main.cpp  Parser.cpp  RPN.cpp
 
 HDR = Parser.hpp  RPN.hpp
 
