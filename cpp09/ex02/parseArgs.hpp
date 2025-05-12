@@ -18,7 +18,7 @@ void parseArgs(char **av, CONTAINER& seq)
 		s.str(arg);
 		s >> iArg;
 		if (s.fail())
-			throw std::invalid_argument(arg + "Is out of [0, INT_MAX]");
+			throw std::invalid_argument(arg + " Is out of [0, INT_MAX]");
 		if (std::find(seq.begin(), seq.end(), iArg) != seq.end())
 			throw std::invalid_argument(arg + " must be unique");
 		seq.push_back(iArg);

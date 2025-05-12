@@ -28,16 +28,21 @@ void displayExecutionTime(int elementNb, double vecTime, double deqTime)
 double runWithVector(char **av)
 {
 	PmergeMe			obj;
+	double				time;
 	std::vector <int>	iSeq;
+	std::clock_t		start;
 	std::vector <int>	unsortedSeq;
-	std::clock_t		start = std::clock(),	end;
 	
+	start = std::clock();
 	parseArgs(av, iSeq);
-	unsortedSeq = iSeq;
-	iSeq = obj.mergeInsertion(iSeq);
-
-	end = std::clock();
+	time = (std::clock() - (double)start) / CLOCKS_PER_SEC;
 	
+	unsortedSeq = iSeq;
+
+	start = std::clock();
+	iSeq = obj.mergeInsertion(iSeq);
+	time += (std::clock() - (double)start) / CLOCKS_PER_SEC;
+
 	std::cout << BL "Before: " END;
 	std::for_each(unsortedSeq.begin(), unsortedSeq.end(), printElement);
 	std::cout << std::endl;
@@ -45,7 +50,7 @@ double runWithVector(char **av)
 	std::for_each(iSeq.begin(), iSeq.end(), printElement);
 	std::cout << std::endl;
 
-	return ((double)(end - start) / CLOCKS_PER_SEC);
+	return (time);
 }
 
 double runWithDeque(char **av)

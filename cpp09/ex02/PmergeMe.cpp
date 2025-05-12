@@ -78,9 +78,9 @@ int PmergeMe::getJacSeq(int n)
 
 void PmergeMe::generateJacSeq(IVECTOR& jacSeq, int size)
 {
-	int n = 2, jSeq = 0;
+	int n = 3, jSeq = 0;
 	
-	jacSeq.push_back(0);
+	jacSeq.push_back(1);
 	while (jSeq < size)
 	{
 		jSeq = getJacSeq(n++);
@@ -92,17 +92,16 @@ void PmergeMe::creatBatch(int pSeq, int currSeq, IVECTOR& pBatch)
 {
 	IVECTOR batch;
 	
-	if (currSeq > 0)
+	if (currSeq > 1)
 		while (currSeq > pSeq)
 		{
 			batch.push_back(currSeq);
 			currSeq--;
 		}
 	else
-		batch.push_back(0);
+		batch.push_back(1);
 	pBatch = batch;
 }
-
 
 void PmergeMe::insertBatch(IVECTOR& mChain, const PAIRVECTOR& pChain, const IVECTOR& batch)
 {
@@ -110,7 +109,7 @@ void PmergeMe::insertBatch(IVECTOR& mChain, const PAIRVECTOR& pChain, const IVEC
 	
 	for (size_t i = 0; i < batch.size(); ++i)
 	{
-		idx = batch[i];
+		idx = batch[i] - 1;
 		if (idx >= pChain.size())
 			continue ;
 		pos = binarySearch(mChain, 0, mPairIdxs[pChain[idx].first], pChain[idx].second);
@@ -125,7 +124,7 @@ void PmergeMe::insertPChain(IVECTOR& mChain, const PAIRVECTOR& pChain)
 {
 	IVECTOR	jacSeq;
 	IVECTOR	batch;
-	int		pSeq = 0;
+	int		pSeq = 1;
 	
 	generateJacSeq(jacSeq, pChain.size());
 	for (size_t i = 0; i < jacSeq.size(); ++i)
@@ -157,7 +156,7 @@ PmergeMe::IVECTOR PmergeMe::mergeInsertion(IVECTOR& NbSeq)
 	makePairs(NbSeq, highers, lowers);
 	pairwiseCompare(highers, lowers);
 	if (isFirst)
-	setPairIdx(highers);
+		setPairIdx(highers);
 	highers = mergeInsertion(highers);
 	insertPChain(highers, lowers);
 	isFirst = false;
@@ -218,9 +217,9 @@ void PmergeMe::makePairs(const IDEQUE &origin, IDEQUE& l1, PAIRDEQUE& l2)
 
 void PmergeMe::generateJacSeq(IDEQUE& jacSeq, int size)
 {
-	int n = 2, jSeq = 0;
+	int n = 3, jSeq = 0;
 	
-	jacSeq.push_back(0);
+	jacSeq.push_back(1);
 	while (jSeq < size)
 	{
 		jSeq = getJacSeq(n++);
@@ -232,14 +231,14 @@ void PmergeMe::creatBatch(int pSeq, int currSeq, IDEQUE& pBatch)
 {
 	IDEQUE	batch;
 	
-	if (currSeq > 0)
+	if (currSeq > 1)
 		while (currSeq > pSeq)
 		{
 			batch.push_back(currSeq);
 			currSeq--;
 		}
 	else
-		batch.push_back(0);
+		batch.push_back(1);
 	pBatch = batch;
 }
 	
@@ -249,7 +248,7 @@ void PmergeMe::insertBatch(IDEQUE& mChain, const PAIRDEQUE& pChain, const IDEQUE
 	
 	for (size_t i = 0; i < batch.size(); ++i)
 	{
-		idx = batch[i];
+		idx = batch[i] - 1;
 		if (idx >= pChain.size())
 			continue ;
 		pos = binarySearch(mChain, 0, mPairIdxs[pChain[idx].first], pChain[idx].second);
@@ -264,7 +263,7 @@ void PmergeMe::insertPChain(IDEQUE& mChain, const PAIRDEQUE& pChain)
 {
 	IDEQUE	jacSeq;
 	IDEQUE	batch;
-	int		pSeq = 0;
+	int		pSeq = 1;
 
 	generateJacSeq(jacSeq, pChain.size());
 	for (size_t i = 0; i < jacSeq.size(); ++i)
